@@ -128,6 +128,30 @@
     }
     .menu-shelf{flex:1 1 auto;min-height:0;width:100%;max-width:1000px;display:flex;flex-direction:column;align-items:center;gap:8px}
     .menu-shelf-head{display:flex;align-items:center;justify-content:center;gap:10px;flex:0 0 auto}
+    /* Merged cards' switch (top bar), card view, Played lately -- 2026-11-24 */
+    .menu-set-tabs{order:9;flex:1 0 100%;display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+    .menu-set-tab{-webkit-appearance:none;appearance:none;font:inherit;display:flex;align-items:center;gap:6px;padding:5px 16px 5px 6px;min-height:52px;border-radius:20px;border:2px solid rgba(255,255,255,.9);background:rgba(255,255,255,.82);color:#4b3aa8;font-weight:900;font-size:1.08rem;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+    .menu-set-tab.on{background:#6c4cf0;color:#fff;border-color:#fff}
+    .menu-set-pic{display:flex;pointer-events:none}
+    .menu-set-pic .gp{zoom:.42}
+    .menu-view-toggle{display:flex;gap:6px;justify-content:center;flex:0 0 auto;padding:4px;border-radius:16px;background:rgba(255,255,255,.22)}
+    .mvt-btn{-webkit-appearance:none;appearance:none;border:0;border-radius:12px;width:52px;height:40px;display:flex;align-items:center;justify-content:center;background:transparent;color:#fff;cursor:pointer}
+    .mvt-btn svg{width:26px;height:26px;fill:currentColor}
+    .mvt-btn.on{background:#fff;color:var(--menu-ink,#3b2a9e)}
+    .menu-all{flex:1 1 auto;min-height:0;width:100%;max-width:1000px;overflow-y:auto;-webkit-overflow-scrolling:touch;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;padding:4px 4px 16px;box-sizing:border-box;align-content:start}
+    .menu-all-card{-webkit-appearance:none;appearance:none;font:inherit;color:#fff;position:relative;border:3px solid rgba(255,255,255,.6);border-radius:22px;padding:10px 8px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;background:linear-gradient(160deg,var(--d1),var(--d2));box-shadow:0 5px 0 rgba(0,0,0,.18);cursor:pointer}
+    .menu-all-card:active{transform:translateY(4px) scale(.98)}
+    .menu-all-card.dimmed{opacity:.45}
+    .menu-all-card.launching{animation:mdLaunch 1s ease-in forwards}
+    .mac-pic{position:relative;display:flex}
+    .mac-pic .card-sticker{top:-12px;right:-16px;width:40px}
+    .mac-name{font-size:1rem;font-weight:900;line-height:1.15;text-align:center;text-shadow:0 2px 0 rgba(0,0,0,.22)}
+    .mac-more{display:flex;gap:4px;justify-content:center}
+    .mac-mini .gp{zoom:.4}
+    .md-again{padding:0;overflow:hidden}
+    .md-again-main{-webkit-appearance:none;appearance:none;font:inherit;color:inherit;background:none;border:0;flex:1 1 auto;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;padding:8px 10px 6px;cursor:pointer}
+    .md-recent{padding:0 0 8px}
+    .md-recent-btn{-webkit-appearance:none;appearance:none;font:inherit;background:none;border:2px solid rgba(0,0,0,.08);border-radius:12px;padding:2px;cursor:pointer}
     .menu-shelf-badge{width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(0,0,0,.3))}
     .menu-shelf-head .mode-section-label{font-size:1.15rem;padding:7px 22px}
     .menu-shelf .mode-section{--cols:3;--cw:230px;--z:1.85;flex:1 1 auto;min-height:0;max-width:none;display:grid;gap:24px 20px;align-content:center;justify-content:center;grid-template-columns:repeat(var(--cols),minmax(0,var(--cw)))}
@@ -1652,7 +1676,7 @@
     .aa-scratch-toggle svg{display:block;width:100%;height:100%}
     .aa-scratch.scratch-size-medium{min-width:min(58vw,600px)}.aa-scratch.scratch-size-large{min-width:min(65vw,650px)}
     .aa-stage:has(.scratch-size-medium){grid-template-columns:minmax(320px,360px) minmax(0,600px)}.aa-stage:has(.scratch-size-large){grid-template-columns:320px minmax(0,648px)}
-    @media (orientation:portrait),(max-width:760px){.aa-screen{height:100vh;height:100dvh;min-height:0;padding-left:8px;padding-right:8px}.aa-stage{display:flex;flex:1 1 auto;min-height:0;max-width:620px;gap:8px;flex-direction:column;overflow:hidden}.aa-work{flex:0 0 auto}.aa-card{min-height:118px;padding:8px 14px}.aa-build{min-height:48px;padding:2px}.aa-key{height:44px}.aa-scratch{flex:1 1 auto;min-width:0;min-height:0;overflow:hidden}.aa-screen:has(.scratch-size-medium) .aa-players{max-height:86px;overflow:hidden}.aa-screen:has(.scratch-size-medium) .aa-player{height:82px}.aa-screen:has(.scratch-size-medium) .aa-player-pick{height:30px}.aa-screen:has(.scratch-size-large) .aa-players{max-height:58px;overflow:hidden}.aa-screen:has(.scratch-size-large) .aa-player{height:54px}.aa-screen:has(.scratch-size-large) .aa-player-pick{display:none}.aa-canvas{height:200px;min-height:150px;flex:0 0 auto}.aa-players{gap:5px 4px}}
+    @media (orientation:portrait),(max-width:760px){.aa-screen{height:100vh;height:100dvh;min-height:0;padding-left:8px;padding-right:8px}.aa-stage{display:flex;flex:1 1 auto;min-height:0;max-width:720px;gap:8px;flex-direction:column;overflow:hidden}.aa-work{flex:0 0 auto}.aa-card{min-height:118px;padding:8px 14px}.aa-build{min-height:48px;padding:2px}.aa-key{height:44px}.aa-scratch{flex:1 1 auto;min-width:0;min-height:0;overflow:hidden}.aa-screen:has(.scratch-size-medium) .aa-players{max-height:86px;overflow:hidden}.aa-screen:has(.scratch-size-medium) .aa-player{height:82px}.aa-screen:has(.scratch-size-medium) .aa-player-pick{height:30px}.aa-screen:has(.scratch-size-large) .aa-players{max-height:58px;overflow:hidden}.aa-screen:has(.scratch-size-large) .aa-player{height:54px}.aa-screen:has(.scratch-size-large) .aa-player-pick{display:none}.aa-canvas{height:200px;min-height:150px;flex:0 0 auto}.aa-players{gap:5px 4px}}
     @media (orientation:portrait),(max-width:760px){.aa-screen:has(.scratch-size-medium) .count-title-sub{display:none}.aa-screen:has(.scratch-size-medium) .aa-players{max-height:54px}.aa-screen:has(.scratch-size-medium) .aa-player{height:54px}.aa-screen:has(.scratch-size-medium) .aa-player-pick{display:none}.aa-screen:has(.scratch-size-large)>.mascot-corner,.aa-screen:has(.scratch-size-large)>.count-title,.aa-screen:has(.scratch-size-large)>.aa-players{display:none}.aa-screen:has(.scratch-size-large) .aa-card{min-height:104px;gap:4px}.aa-screen:has(.scratch-size-large) .aa-build{min-height:42px}}
     @media (max-height:820px) and (orientation:landscape){.aa-card{min-height:150px;padding:8px 14px;gap:5px}.aa-build{min-height:48px;padding:2px}.aa-scratch{min-height:340px}.aa-canvas{height:205px}.aa-key{height:44px}}
     /* ── Number Toys scratchpad: Ask & Answer's ScratchPad, shared (owner 2026-10-26) ──
@@ -1710,14 +1734,31 @@
     .aa-stage:has(.scratch-size-medium){grid-template-columns:minmax(290px,430px) 500px}
     .aa-stage:has(.scratch-size-large){grid-template-columns:320px minmax(0,648px)}
     .aa-stage .aa-scratch.scratch-size-large{position:fixed;inset:4vh 4vw;width:92vw;height:92vh;min-width:0;min-height:0;z-index:50;padding:12px}.aa-screen:has(.aa-stage .scratch-size-large) .aa-work{position:fixed;right:6vw;top:calc(4vh + 112px);width:min(31vw,300px);z-index:52}.aa-screen:has(.aa-stage .scratch-size-large) .aa-work .aa-keypad,.aa-screen:has(.aa-stage .scratch-size-large) .aa-work .aa-actions{display:none}.aa-screen:has(.aa-stage .scratch-size-large) .aa-work .aa-card{min-height:92px;padding:6px 10px}.aa-stage .scratch-size-large .aa-scratch-head{position:absolute;left:12px;bottom:12px;z-index:53}.aa-stage .scratch-size-large .aa-scratch-toggle{width:auto;min-width:210px;padding:8px 14px;display:inline-flex;align-items:center;gap:8px}.aa-stage .scratch-size-large .aa-scratch-toggle::after{content:" Back to the question";font-weight:900}.aa-stage .scratch-size-large .aa-canvas{flex:1;max-height:none}
+    /* Owner 2026-11-07: the Ask & Answer pad was "too small, at least it should be same
+       size as Number Toys". On a landscape iPad the pad now fills the height under the
+       player row instead of stopping at a 340px box with empty sky beneath it, and the
+       small column is 380px, about Number Toys' 369px. */
+    @media (orientation:landscape) and (min-width:761px){
+      .aa-screen{height:100vh;height:100dvh;min-height:0}
+      .aa-stage{flex:1 1 auto;min-height:0;align-items:stretch}
+      .aa-stage .aa-work{align-self:start}
+      .aa-stage .aa-scratch{min-height:0}
+      .aa-stage:has(.scratch-size-small){grid-template-columns:minmax(290px,430px) 380px}
+      /* medium stays clearly bigger than the new small (check-tap-wait-browser: >= 1.5x) */
+      .aa-stage:has(.scratch-size-medium){grid-template-columns:minmax(290px,430px) 600px}
+    }
+    @media (orientation:portrait),(max-width:760px){
+      .aa-screen:has(.scratch-size-medium)>.mascot-corner,.aa-screen:has(.scratch-size-medium)>.count-title,.aa-screen:has(.scratch-size-medium)>.aa-players{display:none}
+      .aa-screen:has(.scratch-size-medium) .aa-card{min-height:104px;gap:4px}.aa-screen:has(.scratch-size-medium) .aa-build{min-height:42px}
+    }
     @media (orientation:portrait),(max-width:760px){
       .aa-screen{padding-bottom:0}
       .aa-screen .count-title-sub{display:none}
       .aa-screen:has(.scratch-size-small) .aa-player{height:72px}
       .aa-screen:has(.scratch-size-small) .aa-player-pick{height:30px;overflow:hidden}
       .aa-screen:has(.scratch-size-small) .aa-card{min-height:104px}
-      .aa-screen:has(.scratch-size-small) .aa-canvas{max-height:150px}
-      .aa-screen:has(.scratch-size-medium) .aa-canvas{max-height:240px}
+      /* No height cap on the canvas: the pad fills what the column leaves it, like
+         Number Toys (owner 2026-11-07). The 150/240px caps left ~200px of empty frame. */
     }
     /* Number Toys keeps every work control, but the open-pad version uses the compact
        44px toy tier and removes ornamental air. This returns 100+ vertical pixels to
@@ -2002,6 +2043,7 @@
     .ms-entry.wrong{animation:wrongShake .35s ease;border-color:#ef5350}.ms-entry.good{border-style:solid;border-color:#00a05a;color:#00a05a}
     .ms-frac-entry{display:grid;grid-template-rows:52px 4px 52px;width:112px}.ms-frac-field{border:0;background:transparent;font:inherit;color:inherit}.ms-frac-field.active{background:#e8f0ff}.ms-frac-entry .ms-frac-bar{background:#2f4a8f}
     .ms-keypad{display:grid;grid-template-columns:repeat(6,minmax(48px,62px));gap:8px;justify-content:center}.ms-keypad .key-btn{height:52px;min-width:48px}.ms-keypad .key-btn.clear{grid-column:auto}
+    .ms-rule{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 20px;padding:4px 16px;border-radius:16px;background:rgba(255,255,255,.8);font-size:clamp(1.1rem,3.4vw,1.55rem);font-weight:900;color:#5b4b8c}.ms-rule-eq{display:inline-flex;align-items:center;gap:7px}.ms-rule .ms-frac{min-width:28px}
     @media (max-height:820px){.ms-question{min-height:66px;padding:6px 14px}.ms-symbolic{gap:6px}.ms-keypad{gap:5px}.ms-keypad .key-btn{height:46px}.ms-entry{min-height:48px}}
 
     /* Column Add */
@@ -2071,6 +2113,10 @@
        tablet width). */
     .cm-grid.cm-4{grid-template-columns:clamp(22px,8vw,34px) repeat(4,clamp(38px,12vw,54px));gap:clamp(4px,1.3vw,7px)}
     .cm-grid.cm-4 .column-answer-box{min-width:0}
+    .cm-whole-card{display:flex;justify-content:center}
+    .cm-whole{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;font-size:clamp(1.8rem,7vw,2.8rem);font-weight:900}
+    .cm-whole.nudge{animation:wrongShake .3s ease}
+    .cm-whole .cm-whole-box{min-width:3.2em;padding:0 .3em}
     .cm-grid.cm-4 .cm-mark{width:clamp(22px,7vw,30px);height:clamp(22px,7vw,30px);font-size:clamp(.85rem,3.4vw,1.1rem)}
 
     /* Carry & Borrow can now leave the written scaffold behind. The choice sits beside
@@ -2935,6 +2981,10 @@ const Sound = (() => {
     } catch (e) {}
   };
   return {
+    /* The live context, for RobotWords' gapless word player (2026-11-24). */
+    context() {
+      return ctx();
+    },
     setMuted(v) {
       _muted = v;
     },
@@ -3146,8 +3196,11 @@ const Voice = {
      Both sources are needed and neither is sufficient alone: `_t` covers the gaps
      between lines of a chain, when the engine is legitimately silent but the chain is
      not finished, and `speaking` covers a lone say(), which schedules no timer at all. */
+  /* Until when a lone say() is expected to be talking. `speaking` alone cannot cover it on
+     iPad Safari, which can report false mid-line -- and a poke landing then cuts the line. */
+  _until: 0,
   busy() {
-    if (this._t || this._a) return true;
+    if (this._t || this._a || Date.now() < this._until) return true;
     try {
       const s = window.speechSynthesis;
       return !!(s && (s.speaking || s.pending));
@@ -3188,6 +3241,7 @@ const Voice = {
   LEAD_ROBOT: 140,
   _reset() {
     this.gen++;
+    this._until = 0;
     if (this._t) {
       clearTimeout(this._t);
       this._t = 0;
@@ -3242,6 +3296,15 @@ const Voice = {
       if (p && p.catch) p.catch(clear);
       return;
     }
+    /* No clip: the cast voice composed from cast-words, through lines()'s one-<audio>
+       player, so busy(), mute and _reset() cover it exactly as they cover a chain. */
+    if (CastWords.seq(text)) {
+      this.lines([{
+        t: text,
+        r
+      }]);
+      return;
+    }
     try {
       const s = window.speechSynthesis;
       if (!s) return;
@@ -3253,6 +3316,7 @@ const Voice = {
         const V = this,
           gen = this.gen;
         Sound.readout();
+        this._until = Date.now() + this.LEAD_ROBOT + this._estimate(text, ROBOT);
         this._t = setTimeout(() => {
           if (gen !== V.gen || V.muted) return;
           V._t = 0;
@@ -3262,6 +3326,7 @@ const Voice = {
         }, this.LEAD_ROBOT);
         return;
       }
+      this._until = Date.now() + this._estimate(text, r);
       s.speak(this.utterance(text, r));
     } catch (e) {}
   },
@@ -3271,9 +3336,14 @@ const Voice = {
      ~330 ms a word at rate 1. */
   _estimate(text, role) {
     let words = 0;
-    String(text).trim().split(/\\s+/).forEach(w => {
+    /* ONE backslash. This used to read `\\s` and `\\d` (two), which match a literal backslash, so
+       every line counted as one word and every estimate came out ~0.7 s. Where the engine's
+       `speaking` flag cannot be trusted (iPad Safari) the chain then moved on after ~1.1 s and
+       its next clip cut the robot off mid-number (owner 2026-11-23: Number Toys and Read Big
+       Numbers "cutoff very soon after it started"). */
+    String(text).trim().split(/\s+/).forEach(w => {
       if (!w) return;
-      const d = (w.match(/\\d/g) || []).length;
+      const d = (w.match(/\d/g) || []).length;
       words += d || 1;
     });
     return 350 + words * 330 / (role === ROBOT ? this.RATE_ROBOT : this.RATE);
@@ -3308,15 +3378,25 @@ const Voice = {
       const t = String(o && o.t != null ? o.t : '').trim();
       return t ? {
         t,
-        r: o.r === ROBOT ? ROBOT : COMPANION
+        r: o.r === ROBOT ? ROBOT : COMPANION,
+        seq: o && o.seq || null
       } : null;
     }).filter(Boolean);
     if (!list.length) return;
     /* Resolved once, up front, because two separate decisions need the answer: which
        engine speaks the line, and which tick marks the join in front of it. Asking twice
        invites the two to disagree. */
+    /* No whole-line clip: compose the line in the cast voice (CastWords) if every word
+       has a clip, so it never reaches speechSynthesis (2026-11-24). */
     list.forEach(l => {
-      l.src = Clips.url(l.t, l.r);
+      l.src = l.seq ? null : Clips.url(l.t, l.r);
+      if (!l.seq && !l.src) {
+        const c = CastWords.seq(l.t);
+        if (c) {
+          l.seq = c;
+          l.cast = true;
+        }
+      }
     });
     /* The long gap goes after the line that has to LAND, and roles moved which line that
        is. It used to be line one, because line one was always the number the child had
@@ -3369,7 +3449,7 @@ const Voice = {
            number that resolved to a rendered clip, which is the companion's own voice —
            gets the neutral seam. */
         const nxt = list[i + 1];
-        if (nxt.r === ROBOT && !nxt.src) Sound.readout();else Sound.seam();
+        if (nxt.r === ROBOT && !nxt.src && !nxt.cast) Sound.readout();else Sound.seam();
         V._t = setTimeout(() => {
           if (!live()) return;
           V._t = 0;
@@ -3400,6 +3480,78 @@ const Voice = {
          needs none of it, and deliberately schedules no timer.
          A clip that fails to load advances the chain rather than stalling it, which is
          the same contract as u.onerror on the speech path below. */
+      /* THE ROBOT READER'S WORD CLIPS (2026-11-24). A line carrying `seq` is read as a
+         run of recorded words -- RobotWords below -- one after another on ONE <audio>
+         element, which the tap that started the chain has already been allowed to play.
+         It exists because iPadOS 26 Safari's speechSynthesis stops after about three
+         words on the owner's iPad, on a bare page as well as here, so the robot cannot
+         use the engine at all. A word that fails to load skips to the next rather than
+         stalling, the same contract as the clip path below. */
+      const seq = list[i].seq,
+        cast = !!list[i].cast;
+      if (seq) {
+        /* The ROBOT's words go through WebAudio when it is running and every word is
+           decoded: all of them are scheduled back to back on one clock, so there is no
+           per-word load between them (owner 2026-11-24: "less space between each word").
+           Otherwise the <audio> chain below, word by word, as before. */
+        if (!cast) {
+          const job = RobotWords.play(seq, () => {
+            if (V._a === job) {
+              V._a = null;
+              advance(false);
+            }
+          });
+          if (job) {
+            V._a = job;
+            return;
+          }
+        }
+        const a = new Audio();
+        V._a = a;
+        let k = 0;
+        const step = () => {
+          if (!live() || V._a !== a) return;
+          if (k >= seq.length) {
+            a.onended = a.onerror = null;
+            V._a = null;
+            advance(false);
+            return;
+          }
+          const url = seq[k++];
+          /* A number in a cast seq is a pause at punctuation, in ms. */
+          if (typeof url === 'number') {
+            V._t = setTimeout(() => {
+              V._t = 0;
+              step();
+            }, url);
+            return;
+          }
+          a.src = url;
+          /* A little quicker than recorded (owner 2026-11-24: "a bit faster pls"). Safari
+             and Chromium keep the pitch at a changed rate (preservesPitch defaults true). */
+          a.playbackRate = cast ? CastWords.RATE : RobotWords.RATE;
+          const pr = a.play();
+          if (pr && pr.catch) pr.catch(next);
+        };
+        const next = () => {
+          if (!live() || V._a !== a) return;
+          if (typeof seq[k] === 'number') {
+            step();
+            return;
+          } // the pause itself follows
+          /* A beat after a scale word ("thousand", "million") so the groups land apart. */
+          const prev = seq[k - 1] || '';
+          const gap = cast ? CastWords.WORD_GAP : RobotWords.isScale(prev) ? RobotWords.GROUP_GAP : RobotWords.WORD_GAP;
+          V._t = setTimeout(() => {
+            V._t = 0;
+            step();
+          }, gap);
+        };
+        a.onended = next;
+        a.onerror = next;
+        step();
+        return;
+      }
       const src = list[i].src;
       if (src) {
         const a = new Audio(src);
@@ -3455,6 +3607,283 @@ const num = t => ({
   t,
   r: ROBOT
 });
+/* ══ THE ROBOT READER'S OWN VOICE (2026-11-24) ══
+   Owner: "make the robot voice with ElevenLabs" ... "only have robot voice for the ones
+   that we have robot face read it". The robot face is on screen only in Read Big Numbers,
+   so this set speaks only there: numberToWords() output, read word by word from
+   assets-runtime/narration/robot-words/ (the Magic Math Number Robot voice, 36 words built
+   by tools/build-robot-words-manifest.py). Resolved by clip id, never by text -- the set
+   has no `texts` map -- so no other line can reach it. If the index is missing or a word
+   has no clip, robotSay() returns a plain num() line and the old engine path runs. */
+const RobotWords = (() => {
+  const ROOT = 'assets-runtime/narration/robot-words/';
+  const SCALE = /^rw-(thousand|million|billion|trillion|quadrillion|quintillion)\.m4a$/;
+  let have = null;
+  const bufs = new Map();
+  return {
+    /* The clips are already sped up 1.4x with the pitch kept (build-runtime-audio.py
+       --tempo; owner 2026-11-24, "too slow ... less space between each word"), so the
+       page plays them at their own rate. */
+    RATE: 1,
+    WORD_GAP: 0,
+    GROUP_GAP: 60,
+    isScale(url) {
+      return SCALE.test(String(url).split('/').pop());
+    },
+    /* Schedule a whole number on the running sound context; null (and the caller uses the
+       <audio> chain) unless the context is running and every word is decoded. `done` runs
+       once, when the last word ends; the returned job's pause() stops it silently. */
+    play(seq, done) {
+      let c = null;
+      try {
+        c = Sound.context && Sound.context();
+      } catch (e) {}
+      if (!c || c.state !== 'running' || !seq.every(u => bufs.has(u))) return null;
+      const srcs = [];
+      let t = c.currentTime + .03;
+      seq.forEach((u, i) => {
+        const w = bufs.get(u),
+          s = c.createBufferSource();
+        s.buffer = w.b;
+        s.connect(c.destination);
+        s.start(t, w.s, w.e - w.s);
+        srcs.push(s);
+        t += w.e - w.s + (i < seq.length - 1 && this.isScale(u) ? this.GROUP_GAP : this.WORD_GAP) / 1000;
+      });
+      let over = false;
+      srcs[srcs.length - 1].onended = () => {
+        if (over) return;
+        over = true;
+        done();
+      };
+      return {
+        onended: null,
+        onerror: null,
+        pause() {
+          if (over) return;
+          over = true;
+          srcs.forEach(s => {
+            try {
+              s.stop();
+            } catch (e) {}
+          });
+        }
+      };
+    },
+    load() {
+      if (have) return;
+      try {
+        fetch(ROOT + 'clips.json').then(r => r.ok ? r.json() : null).then(j => {
+          if (!j || !j.clips || !j.clips.length) return;
+          have = new Set(j.clips);
+          /* Fetch and decode all 36 small words now, so the first read neither waits on the
+             network nor has a gap. Decoded on an OfflineAudioContext, which needs no tap. */
+          const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+          let dec = null;
+          try {
+            dec = OAC ? new OAC(1, 1, 24000) : null;
+          } catch (e) {}
+          j.clips.forEach(id => {
+            try {
+              const url = ROOT + id + '.m4a';
+              fetch(url).then(r => r.ok ? r.arrayBuffer() : null).then(ab => {
+                if (!ab || !dec) return;
+                dec.decodeAudioData(ab, b => {
+                  /* Cut the encoder's silent priming and tail, keeping 10/20 ms either side. */
+                  const d = b.getChannelData(0),
+                    sr = b.sampleRate;
+                  let i = 0,
+                    k = d.length - 1;
+                  while (i < k && Math.abs(d[i]) < .004) i++;
+                  while (k > i && Math.abs(d[k]) < .004) k--;
+                  bufs.set(url, {
+                    b,
+                    s: Math.max(0, i / sr - .01),
+                    e: Math.min(b.duration, k / sr + .02)
+                  });
+                }, () => {});
+              }).catch(() => {});
+            } catch (e) {}
+          });
+        }).catch(() => {});
+      } catch (e) {}
+    },
+    seq(words) {
+      if (!have) return null;
+      const out = [];
+      const ws = String(words).trim().split(/\s+/);
+      for (const w of ws) {
+        if (!w) continue;
+        if (!have.has('rw-' + w)) return null;
+        out.push(ROOT + 'rw-' + w + '.m4a');
+      }
+      return out.length ? out : null;
+    }
+  };
+})();
+const robotSay = words => {
+  const seq = RobotWords.seq(words);
+  return seq ? {
+    t: words,
+    r: ROBOT,
+    seq
+  } : num(words);
+};
+/* ══ THE CAST VOICE, COMPOSED (2026-11-24) ══
+   Owner: "only have robot voice for the ones that we have robot face read it ... the rest
+   use cast voice." So every line outside Read Big Numbers -- numbers and maths readouts
+   included -- is the Magic Math Narrator, the voice of every other clip here, and never
+   speechSynthesis: iPadOS 26 Safari stops after about three words on the owner's iPad.
+
+   A line with a whole-line clip (Clips.url) still plays that clip; nothing here changes
+   which lines resolve. Only a line that resolves to NO clip comes here. seq() turns its
+   text into a run of clips from assets-runtime/narration/cast-words/ (phrases and number
+   words, built by tools/build-cast-words-manifest.py), longest phrase first: digits become
+   numberToWords() words ("1005" -> one thousand and five), "3s" becomes "threes", "3/4"
+   becomes fractionWords() ("three quarters"), "0.5" becomes "zero point five", and . ! ?
+   , and dashes become pauses. A clip id is the slug of its words (cw-carry-the), so the
+   set needs no text map and a fragment can never answer a whole-line lookup. If any word
+   has no clip, seq() returns null and the line falls back exactly as before. */
+const CastWords = (() => {
+  const ROOT = 'assets-runtime/narration/cast-words/';
+  const STOP = 1,
+    COMMA = 2;
+  let have = null,
+    maxWords = 1;
+  const plural = w => /x$/.test(w) ? w + 'es' : /y$/.test(w) ? w.slice(0, -1) + 'ies' : w + 's';
+  /* Words and pauses, or null for anything this reader cannot say. */
+  const tokens = text => {
+    const out = [],
+      s = String(text);
+    const re = /([+\-−]?)(\d{1,3}(?:,\d{3})+(?!\d)|\d+)(?:\.(\d+)|\/(\d+))?(s(?![a-z]))?|([a-z]+(?:['’][a-z]+)*)|([.!?]+)|([,;:—–]|\s-\s)|(\s+|["“”])|(.)/gi;
+    let m;
+    while (m = re.exec(s)) {
+      if (m[10] !== undefined) return null;
+      if (m[9] !== undefined) continue;
+      if (m[8] !== undefined) {
+        out.push(COMMA);
+        continue;
+      }
+      if (m[7] !== undefined) {
+        out.push(STOP);
+        continue;
+      }
+      if (m[6] !== undefined) {
+        out.push(m[6].toLowerCase().replace(/['’]/g, ''));
+        continue;
+      }
+      /* A sign only counts at the start of a word ("-10"), never inside one. */
+      let sign = m[1];
+      if (sign && m.index > 0 && /[0-9a-z]/i.test(s[m.index - 1])) return null;
+      const digits = m[2].replace(/,/g, '');
+      let ws;
+      if (m[4] !== undefined) {
+        const n = +digits,
+          d = +m[4];
+        if (typeof PART_NAMES === 'undefined' || !PART_NAMES[d] || !PART_COUNT[n]) return null;
+        ws = fractionWords(n, d).split(' ');
+      } else {
+        ws = numberToWords(digits).split(' ');
+        if (m[3] !== undefined) {
+          ws.push('point');
+          m[3].split('').forEach(d => ws.push(ONES[+d]));
+        }
+      }
+      if (m[5] !== undefined) ws[ws.length - 1] = plural(ws[ws.length - 1]);
+      if (sign) ws.unshift(sign === '+' ? 'plus' : 'minus');
+      ws.forEach(w => out.push(w));
+    }
+    return out;
+  };
+  return {
+    RATE: 1,
+    WORD_GAP: 30,
+    // between two clips with no punctuation between them
+    STOP_GAP: 260,
+    // at . ! ?
+    COMMA_GAP: 140,
+    // at , ; : and dashes
+    load() {
+      if (have) return;
+      try {
+        fetch(ROOT + 'clips.json').then(r => r.ok ? r.json() : null).then(j => {
+          if (!j || !j.clips || !j.clips.length) return;
+          have = new Set(j.clips);
+          j.clips.forEach(id => {
+            maxWords = Math.max(maxWords, id.split('-').length - 1);
+          });
+          /* Warm the cache a little after start-up, so the first composed line does not
+             wait on the network for every word, without competing with the first screen. */
+          setTimeout(() => {
+            j.clips.forEach(id => {
+              try {
+                fetch(ROOT + id + '.m4a');
+              } catch (e) {}
+            });
+          }, 1500);
+        }).catch(() => {});
+      } catch (e) {}
+    },
+    /* Clip URLs with pause lengths (numbers, in ms) between them, or null. */
+    seq(text) {
+      if (!have) return null;
+      let t;
+      try {
+        t = tokens(text);
+      } catch (e) {
+        return null;
+      }
+      if (!t) return null;
+      const out = [];
+      const pause = ms => {
+        if (!out.length) return;
+        const last = out[out.length - 1];
+        if (typeof last === 'number') out[out.length - 1] = Math.max(last, ms);else out.push(ms);
+      };
+      /* Fewest clips wins -- the longest phrases -- found by a small dynamic programme
+         rather than greedily, so "1 whole row" is "one" + "whole row" even though "one
+         whole" is also a clip. A span may cross a pause inside it ("Little box. How many
+         tens in" is one clip) but must start and end on a word. */
+      const n = t.length,
+        cost = new Array(n + 1).fill(Infinity),
+        pick = new Array(n + 1);
+      cost[n] = 0;
+      for (let i = n - 1; i >= 0; i--) {
+        if (typeof t[i] !== 'string') {
+          cost[i] = cost[i + 1];
+          pick[i] = null;
+          continue;
+        }
+        const words = [];
+        for (let j = i; j < n && words.length < maxWords; j++) {
+          if (typeof t[j] !== 'string') continue;
+          words.push(t[j]);
+          const id = 'cw-' + words.join('-');
+          if (have.has(id) && 1 + cost[j + 1] < cost[i]) {
+            cost[i] = 1 + cost[j + 1];
+            pick[i] = {
+              id,
+              next: j + 1
+            };
+          }
+        }
+      }
+      if (cost[0] === Infinity) return null;
+      for (let i = 0; i < n;) {
+        const p = pick[i];
+        if (!p) {
+          pause(t[i] === STOP ? this.STOP_GAP : this.COMMA_GAP);
+          i++;
+          continue;
+        }
+        out.push(ROOT + p.id + '.m4a');
+        i = p.next;
+      }
+      while (out.length && typeof out[out.length - 1] === 'number') out.pop();
+      return out.some(x => typeof x === 'string') ? out : null;
+    }
+  };
+})();
 const PRAISE = ['Great job!', 'Amazing!', 'You did it!', 'Wonderful!', 'Super!', 'Fantastic!', 'Magical!', 'Sparkling!', 'Beautiful work!', 'You are a star!', 'Lovely!', 'Like magic!'];
 const praise = () => PRAISE[Math.floor(Math.random() * PRAISE.length)];
 
@@ -9503,7 +9932,7 @@ function TopBar({
     }
   }, /*#__PURE__*/React.createElement(BackIcon, null))), label && /*#__PURE__*/React.createElement("div", {
     className: "level-chip"
-  }, label), flowers != null && /*#__PURE__*/React.createElement(React.Fragment, null, score != null && /*#__PURE__*/React.createElement("div", {
+  }, label), /*#__PURE__*/React.createElement(MenuSetTabs, null), flowers != null && /*#__PURE__*/React.createElement(React.Fragment, null, score != null && /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       alignItems: 'center',
@@ -10841,31 +11270,124 @@ function MissingEq({
   }, p.b));
 }
 const msTokenText = t => t.k === 'int' ? String(t.n) : t.k === 'dec' ? (t.digits / 10).toFixed(t.places) : '';
+/* `ghost` is the answer token, passed only from the third miss on (the reveal step of
+   the owner's hint ladder): the '?' then shows the answer faintly, like the ghost
+   digits in Add & Subtract, Times Tables and Sequence. */
 function MissingToken({
-  t
+  t,
+  ghost
 }) {
   if (t.k === 'op') return /*#__PURE__*/React.createElement("span", null, t.op);
-  if (t.k === 'q') return /*#__PURE__*/React.createElement("span", {
-    className: "ms-q"
-  }, "?");
-  if (t.k === 'frac') return /*#__PURE__*/React.createElement("span", {
-    className: "ms-frac"
-  }, /*#__PURE__*/React.createElement("span", null, t.n === null ? '?' : t.n), /*#__PURE__*/React.createElement("span", {
-    className: "ms-frac-bar"
-  }), /*#__PURE__*/React.createElement("span", null, t.d === null ? '?' : t.d));
+  if (t.k === 'q') {
+    if (!ghost) return /*#__PURE__*/React.createElement("span", {
+      className: "ms-q"
+    }, "?");
+    return /*#__PURE__*/React.createElement("span", {
+      className: "ms-q ghost-hint"
+    }, ghost.k === 'frac' ? /*#__PURE__*/React.createElement(MissingToken, {
+      t: ghost
+    }) : msTokenText(ghost));
+  }
+  if (t.k === 'frac') {
+    const part = v => v !== null ? v : ghost ? /*#__PURE__*/React.createElement("span", {
+      className: "ghost-hint"
+    }, msTokenText(ghost)) : '?';
+    return /*#__PURE__*/React.createElement("span", {
+      className: "ms-frac"
+    }, /*#__PURE__*/React.createElement("span", null, part(t.n)), /*#__PURE__*/React.createElement("span", {
+      className: "ms-frac-bar"
+    }), /*#__PURE__*/React.createElement("span", null, part(t.d)));
+  }
   return /*#__PURE__*/React.createElement("span", null, msTokenText(t));
 }
 const msAnswerText = p => p.answer.k === 'dec' ? (p.answer.digits / 10).toFixed(p.answer.places) : p.answer.k === 'frac' ? p.answer.n + '/' + p.answer.d : String(p.answer.n);
 function MissingQuestion({
-  p
+  p,
+  ghost
 }) {
   return /*#__PURE__*/React.createElement("div", {
     className: "ms-question",
     "aria-label": "Find the missing value"
   }, p.slots.map((t, i) => /*#__PURE__*/React.createElement(MissingToken, {
     key: i,
-    t: t
+    t: t,
+    ghost: ghost && (t.k === 'q' || t.n === null || t.d === null) ? p.answer : null
   })));
+}
+/* THE TWO-MISS HINT (owner's ladder: teach the rule at 2 misses, reveal the answer at
+   3; 2026-11-01 audit -- this game had neither). It writes the same fact from the
+   other side with the ? still to find, so it teaches "undo it" and gives nothing away:
+   3 + ? = 7 becomes 7 − 3 = ?, 12 ÷ 3 = ? becomes ? × 3 = 12, 1/2 = ?/4 becomes
+   2 × 2 = 4 and 1 × 2 = ?, a decimal run shows its 0.1 step. An addition or
+   multiplication that is already bigger-number-first has no other side worth showing,
+   so it waits for the third miss. Silent on purpose: no sound on a miss until 3. */
+const MS_UNDO = {
+  '+': '−',
+  '−': '+',
+  '×': '÷',
+  '÷': '×'
+};
+const msValue = t => t.k === 'int' ? t.n : t.k === 'dec' ? t.digits / 10 : t.k === 'frac' ? t.n / t.d : NaN;
+function msRuleHint(p) {
+  const s = p.slots,
+    q = {
+      k: 'q'
+    },
+    o = x => ({
+      k: 'op',
+      op: x
+    }),
+    eq = (a, x, b, c) => [a, o(x), b, o('='), c],
+    int = n => ({
+      k: 'int',
+      n
+    });
+  if (p.family === 'equivalence') {
+    const h = s[0].hidePart ? 0 : 2,
+      hid = s[h],
+      kn = s[2 - h],
+      part = hid.hidePart,
+      other = part === 'n' ? 'd' : 'n';
+    const from = kn[other],
+      to = hid[other],
+      up = to > from,
+      k = up ? to / from : from / to,
+      x = up ? '×' : '÷';
+    return [eq(int(from), x, int(k), int(to)), eq(int(kn[part]), x, int(k), q)];
+  }
+  if (p.family === 'sequence') {
+    const i = s.findIndex(t => t.k === 'q'),
+      step = {
+        k: 'dec',
+        digits: 1,
+        places: 1
+      };
+    return [i > 0 ? eq(s[i - 1], '+', step, q) : eq(s[1], '−', step, q)];
+  }
+  if (s.length !== 5 || s[1].k !== 'op' || !MS_UNDO[s[1].op]) return null;
+  const a = s[0],
+    b = s[2],
+    c = s[4],
+    x = s[1].op,
+    i = s.findIndex(t => t.k === 'q');
+  if (i === 0) return [eq(c, MS_UNDO[x], b, q)];
+  if (i === 2) return [x === '+' || x === '×' ? eq(c, MS_UNDO[x], a, q) : eq(a, x, c, q)];
+  if (x === '−' || x === '÷') return [eq(q, MS_UNDO[x], b, a)];
+  return msValue(a) < msValue(b) ? [eq(b, x, a, q)] : null;
+}
+function MissingRule({
+  eqs
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    className: "ms-rule",
+    "aria-label": "Hint"
+  }, eqs.map((e, i) => /*#__PURE__*/React.createElement("span", {
+    key: i,
+    className: "ms-rule-eq"
+  }, e.map((t, j) => /*#__PURE__*/React.createElement(MissingToken, {
+    key: j,
+    t: t
+  })))));
 }
 function MissingGame({
   onBack,
@@ -10893,6 +11415,12 @@ function MissingGame({
     [wrong, setWrong] = useState(false),
     [confetti, setConf] = useState(false),
     [round, setRound] = useState(0);
+  const [misses, setMisses] = useState(0);
+  /* The ladder: the rule line from the second miss, the faint answer and a MISS_HINT
+     line from the third (and every third after it). Backspace never counts as a miss. */
+  useEffect(() => {
+    if (misses && misses % 3 === 0) Voice.say(missHint());
+  }, [misses]);
   const mascot = useMascot();
   const addFlower = useFlowerReward(flowers, setFlowers, setGardenFull, muted, addBouquet);
   const overRef = useRef(false);
@@ -10925,6 +11453,7 @@ function MissingGame({
     setActivePart('n');
     setWon(false);
     setWrong(false);
+    setMisses(0);
     setRound(r => r + 1);
   }, []);
   const next = useCallback(() => {
@@ -10954,7 +11483,7 @@ function MissingGame({
   useEffect(() => {
     if (mode === 'count' && !won && filled > 0 && balanced) finish();
   }, [mode, won, filled, balanced, finish]);
-  const judge = useCallback((plain, n, d) => {
+  const judge = useCallback((plain, n, d, counted) => {
     if (won) return;
     const good = wholeFraction ? n !== '' && d !== '' && Number(n) === problem.answer.n && Number(d) === problem.answer.d : plain === msAnswerText(problem);
     if (good) {
@@ -10965,6 +11494,7 @@ function MissingGame({
     const have = wholeFraction ? n.length + d.length : plain.length;
     if (have >= need) {
       setWrong(true);
+      if (counted) setMisses(m => m + 1);
       Sound.setMuted(muted);
       Sound.wrong();
       mascot.oops();
@@ -10979,7 +11509,7 @@ function MissingGame({
       const n = activePart === 'n' ? v : numEntry,
         d = activePart === 'd' ? v : denEntry;
       activePart === 'n' ? setNumEntry(v) : setDenEntry(v);
-      judge('', n, d);
+      judge('', n, d, k !== 'back');
       return;
     }
     let v = k === 'back' ? entry.slice(0, -1) : entry + k;
@@ -10988,7 +11518,7 @@ function MissingGame({
       if (v.length > 4) return;
     } else if (v.length > 3) return;
     setEntry(v);
-    judge(v, '', '');
+    judge(v, '', '', k !== 'back');
   }, [won, wholeFraction, activePart, numEntry, denEntry, entry, mode, judge]);
   const tapCell = useCallback(i => {
     Sound.setMuted(muted);
@@ -11091,7 +11621,10 @@ function MissingGame({
   }, problem.slots.map((t, i) => t.k === 'q' ? answer : msTokenText(t)).join(' '))) : /*#__PURE__*/React.createElement("div", {
     className: "ms-symbolic"
   }, /*#__PURE__*/React.createElement(MissingQuestion, {
-    p: problem
+    p: problem,
+    ghost: misses >= 3 && !won
+  }), misses >= 2 && !won && msRuleHint(problem) && /*#__PURE__*/React.createElement(MissingRule, {
+    eqs: msRuleHint(problem)
   }), shownEntry, /*#__PURE__*/React.createElement("div", {
     className: "ms-keypad"
   }, keys.map(k => /*#__PURE__*/React.createElement("button", {
@@ -11911,7 +12444,21 @@ const COLUMN_SOLVING_STYLES = [{
 }, {
   id: 'answer',
   label: 'Answer Only'
+}, {
+  id: 'whole',
+  label: 'Quick Answer'
 }];
+/* QUICK ANSWER (owner, 2026-11-24): "no need to put number in small box but can just
+   answer". The sum is shown in one line and the child types the whole answer into one box,
+   then checks it -- like answering out loud. Add & Take Away has no little boxes to hide,
+   so it offers only the column and the quick answer. */
+const COLUMN_STYLE_CHIPS = {
+  c1: COLUMN_SOLVING_STYLES.filter(c => c.id !== 'answer').map(c => c.id === 'boxes' ? {
+    ...c,
+    label: 'In Columns'
+  } : c),
+  c2: COLUMN_SOLVING_STYLES
+};
 
 /* The rung modal both column cards shared is gone (2026-09-12). The rungs are the same
    four sizes whichever operation the ribbon is set to, so they are now a second ribbon
@@ -11962,7 +12509,9 @@ function ColumnMath({
      turns them off per problem, which is why it rides on the problem and not on cfg. */
   const hard = cfg.hard && !problem.noMarks;
   const answerOnly = cardId === 'c2' && solvingStyle === 'answer';
-  const showMarks = hard && !answerOnly;
+  const whole = !!COLUMN_STYLE_CHIPS[cardId] && solvingStyle === 'whole';
+  const showMarks = hard && !answerOnly && !whole;
+  const [typed, setTyped] = useState(''); // Quick Answer: the whole number so far
   /* A × little box holds a digit, not a yes or a no: no keys dim, and it gets the three
      tries an answer box gets. */
   const times = cfg.op === '×';
@@ -12014,6 +12563,7 @@ function ColumnMath({
     setShake(false);
     setNudge(false);
     setWon(false);
+    setTyped('');
   }, []);
   const next = useCallback(() => {
     if (flowers === GARDEN_STEPS) {
@@ -12053,12 +12603,19 @@ function ColumnMath({
     const ask = s.kind === 'mark' ? solution.askMark[s.col] : null;
     /* When the very first box is a little box (every c4 problem), the ask IS the
        instruction, so "start with the glowing box" would only make the opening longer. */
-    const open = cursor === 0 ? [cfg.intro, num(`${problem.a} ${cfg.opWord} ${problem.b}.`), ask ? null : 'Start with the glowing box.'] : [];
+    const open = cursor === 0 ? [cfg.intro, num(`${problem.a} ${cfg.opWord} ${problem.b}.`), ask || whole ? null : 'Start with the glowing box.'] : [];
     const list = [...open, ...(ask || [])].filter(Boolean);
     if (list.length) Voice.lines(list);
-  }, [problem, cursor, won, slots, solution, cfg]);
+  }, [problem, cursor, won, slots, solution, cfg, whole]);
   const tapDigit = useCallback(n => {
     Sound.setMuted(muted);
+    /* Quick Answer writes the number down left to right and judges nothing until ✓. */
+    if (whole) {
+      Sound.tap();
+      if (won || bad) return;
+      setTyped(t => t.length >= 7 ? t : (t === '0' ? '' : t) + String(n));
+      return;
+    }
     if (won || !slot) {
       Sound.tap();
       return;
@@ -12131,7 +12688,7 @@ function ColumnMath({
     }
     setSlotMiss(0);
     setCursor(c => c + 1);
-  }, [muted, won, slot, slotMiss, solution, times]);
+  }, [muted, won, slot, slotMiss, solution, times, whole, bad]);
 
   /* The Clear key becomes a real undo: step back one box and empty it. With per-slot
      commit there is nothing to bulk-clear, wrong digits are never written down, so this
@@ -12140,6 +12697,10 @@ function ColumnMath({
   const back = useCallback(() => {
     Sound.setMuted(muted);
     Sound.tap();
+    if (whole) {
+      if (!won && !bad) setTyped(t => t.slice(0, -1));
+      return;
+    }
     if (won || cursor === 0) return;
     const s = slots[cursor - 1];
     if (s.kind === 'mark') setMarks(prev => {
@@ -12156,7 +12717,41 @@ function ColumnMath({
     clearTimeout(badT.current);
     setBad('');
     setShake(false);
-  }, [muted, won, cursor, slots]);
+  }, [muted, won, cursor, slots, whole, bad]);
+  /* ✓ for Quick Answer. Right: the cursor jumps past the last box, which is exactly the
+     win the column path ends in, so both ways share one celebration. Wrong: the number
+     shakes and is taken back, as everywhere else here. The sum is read again at two
+     misses, and the answer is ghosted in at three (the app's two thresholds). */
+  const checkWhole = useCallback(() => {
+    Sound.setMuted(muted);
+    if (won || bad) return;
+    if (!typed) {
+      Sound.tap();
+      setNudge(true);
+      clearTimeout(nudgeT.current);
+      nudgeT.current = setTimeout(() => setNudge(false), 320);
+      return;
+    }
+    if (Number(typed) === problem.answer) {
+      Sound.tap();
+      setTyped(String(problem.answer));
+      setCursor(slots.length);
+      return;
+    }
+    Sound.wrong();
+    mascot.oops();
+    setBad(typed);
+    setShake(true);
+    clearTimeout(badT.current);
+    badT.current = setTimeout(() => {
+      setBad('');
+      setShake(false);
+      setTyped('');
+    }, 650);
+    const miss = problemMiss + 1;
+    setProblemMiss(miss);
+    if (miss === 2) Voice.lines([num(`${problem.a} ${cfg.opWord} ${problem.b}.`)]);
+  }, [muted, won, bad, typed, problem, slots.length, mascot, problemMiss, cfg]);
 
   /* No digit comparison at the end: every box was checked as it was typed, so "the
      cursor ran off the right-hand end of the list" IS the win. */
@@ -12211,14 +12806,26 @@ function ColumnMath({
     label: "Choose how big the numbers are"
   })), /*#__PURE__*/React.createElement("div", {
     className: "cm-work-row"
-  }, cardId === 'c2' && /*#__PURE__*/React.createElement(ActivityRibbon, {
-    chips: COLUMN_SOLVING_STYLES,
+  }, COLUMN_STYLE_CHIPS[cardId] && /*#__PURE__*/React.createElement(ActivityRibbon, {
+    chips: COLUMN_STYLE_CHIPS[cardId],
     value: solvingStyle,
     onPick: applySolvingStyle,
     muted: muted,
     label: "Choose how to solve",
     className: "cm-style-strip"
-  }), /*#__PURE__*/React.createElement("div", {
+  }), whole ? /*#__PURE__*/React.createElement("div", {
+    className: "column-card cm-whole-card"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: `cm-whole${shake ? ' wrong' : ''}${nudge ? ' nudge' : ''}`
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "cm-whole-q"
+  }, problem.a, " ", cfg.op === '-' ? '−' : cfg.op, " ", problem.b, " ="), /*#__PURE__*/React.createElement("div", {
+    className: `column-answer-box cm-whole-box${won ? '' : ' active'}${shake ? ' wrong' : ''}`
+  }, bad ? /*#__PURE__*/React.createElement("span", {
+    className: "cm-bad"
+  }, bad) : typed ? typed : problemMiss >= 3 ? /*#__PURE__*/React.createElement("span", {
+    className: "ghost-hint"
+  }, problem.answer) : '?'))) : /*#__PURE__*/React.createElement("div", {
     className: "column-card"
   }, /*#__PURE__*/React.createElement("div", {
     className: `column-grid cm-grid ${colCount >= 4 ? 'cm-4' : ''}`,
@@ -12298,7 +12905,11 @@ function ColumnMath({
   }, n)), /*#__PURE__*/React.createElement("button", {
     className: "key-btn clear",
     onClick: back
-  }, "Undo")), won && /*#__PURE__*/React.createElement("button", {
+  }, "Undo"), whole && /*#__PURE__*/React.createElement("button", {
+    className: "key-btn clear cm-check",
+    onClick: checkWhole,
+    "aria-label": "Check"
+  }, /*#__PURE__*/React.createElement(CheckIcon, null))), won && /*#__PURE__*/React.createElement("button", {
     className: "next-btn",
     onClick: next
   }, "Next"));
@@ -13433,7 +14044,7 @@ function ReadBigNumbers({
       clearTimeout(talkT.current);
       talkT.current = setTimeout(stopTalking, Math.max(2600, words.split(' ').length * 430 + 1400));
       Voice.notifyNextChain(stopTalking);
-      Voice.lines([num(words)]);
+      Voice.lines([robotSay(words)]);
     };
     /* Warmed, not "tapped": the flag is cleared by a number chain FINISHING, never by
        the tap that started it. A second Read landing inside Voice's 140ms readout lead
@@ -13455,7 +14066,7 @@ function ReadBigNumbers({
       clearTimeout(talkT.current);
       talkT.current = setTimeout(stopTalking, Math.max(2600, words.split(' ').length * 430 + 1400));
       Voice.notifyNextChain(warmed);
-      Voice.lines([num(words)]);
+      Voice.lines([robotSay(words)]);
       return;
     }
     /* A muted tap returns inside Voice.lines without finishing her chain, so
@@ -17114,7 +17725,7 @@ function HundredBondGame({
     const s = problem.split;
     if (s.up > 0 && s.rows > 0) Voice.lines([num(`${problem.k} and ${s.up} make ${s.to}.`), num(`Then ${s.rows} more make one hundred.`)]);
     /* No whole rows left: everything missing is in the row the number already sits in,
-       so the rule is the ten-frame's rule — count the empty seats. */else if (s.up > 0) Voice.lines([num(`${problem.k} is in the last row.`), 'Count the empty seats in it.']);else Voice.lines([num(`${problem.k} is ${problem.k / 10} whole rows.`), 'Count the empty rows. Each one is ten.']);
+       so the rule is the ten-frame's rule — count the empty seats. */else if (s.up > 0) Voice.lines([num(`${problem.k} is in the last row.`), 'Count the empty seats in it.']);else Voice.lines([num(`${problem.k} is ${problem.k / 10} whole ${problem.k === 10 ? 'row' : 'rows'}.`), 'Count the empty rows. Each one is ten.']);
   }, [misses, problem]);
   useEffect(() => {
     if (won || digits.some(d => d === '')) return;
@@ -17406,7 +18017,7 @@ function HundredMoveGame({
     setTimeout(() => Sound.celebrate(), 200);
     mascot.happy();
     if (problem.kind === 'build') {
-      Voice.lines([praise(), num(`${problem.delta > 0 ? '+' : ''}${problem.delta}!`), num(`${problem.start} plus ${problem.delta} is ${problem.target}.`)]);
+      Voice.lines([praise(), num(`${problem.delta > 0 ? 'Plus' : 'Take away'} ${Math.abs(problem.delta)}!`), num(`${problem.start} ${problem.delta > 0 ? 'plus' : 'take away'} ${Math.abs(problem.delta)} is ${problem.target}.`)]);
     } else if (problem.kind === 'edge') {
       Voice.lines([praise(), num(`${problem.target}!`), 'It begins the next row — that is where the number lives!']);
     } else {
@@ -22265,11 +22876,12 @@ function ScratchPad({
     const scratch = scratchRef.current,
       canvas = canvasRef.current;
     if (!scratch || !canvas) return;
-    const children = [...scratch.children],
-      canvasIndex = children.indexOf(canvas),
-      style = getComputedStyle(scratch),
-      gap = parseFloat(style.rowGap) || 0;
-    const occupied = children.slice(0, canvasIndex).reduce((sum, node) => sum + node.getBoundingClientRect().height, 0) + gap * Math.max(0, canvasIndex);
+    /* Measure what sits above the canvas from where the canvas actually starts, not by
+       adding up the children: Ask & Answer's collapse control is a child but floats
+       (position:absolute), and summing it stole 72px from the pad (2026-11-07). */
+    const style = getComputedStyle(scratch),
+      contentTop = scratch.getBoundingClientRect().top + scratch.clientTop + (parseFloat(style.paddingTop) || 0);
+    const occupied = canvas.getBoundingClientRect().top - contentTop;
     const available = Math.floor(scratch.clientHeight - (parseFloat(style.paddingTop) || 0) - (parseFloat(style.paddingBottom) || 0) - occupied);
     canvas.style.height = `${Math.max(150, available)}px`;
     const rect = canvas.getBoundingClientRect();
@@ -25439,7 +26051,7 @@ const MENU_THEME = {
     badge: 'assets-runtime/unicorn/icons/flower-yellow.webp',
     tint: ['#cf9cf5', '#8a3fd0'],
     sample: 'g1',
-    games: [['b1', 'What Number?'], ['b2', 'Fill the Right Block'], ['g1', 'Which is Bigger?'], ['b3', "What's Missing?"], ['o1', 'Order the Numbers']]
+    games: [['b1', 'What Number?'], ['b2', 'Fill the Right Block'], ['g1', 'Which is Bigger?'], ['b3', "What's Missing?"]]
   }, {
     key: 'patterns',
     name: 'Number Patterns',
@@ -25453,28 +26065,28 @@ const MENU_THEME = {
     badge: 'assets-runtime/unicorn/icons/bouquet.webp',
     tint: ['#86c9f7', '#5a63db'],
     sample: 'n1',
-    games: [['n1', 'Make 10'], ['n3', 'Make 100'], ['y1', 'Make It!']]
+    games: [['n1', 'Make 10 & 100'], ['y1', 'Make It!']]
   }, {
     key: 'times',
     name: 'Times & Sharing',
     badge: 'assets-runtime/unicorn/icons/crown.webp',
     tint: ['#f7a6dc', '#b043d6'],
     sample: 'm1',
-    games: [['m1', 'Times Tables'], ['s1', 'Count By'], ['m2', 'Table Chart'], ['d1', 'Share It Out']]
+    games: [['m1', 'Times Tables'], ['d1', 'Share It Out']]
   }, {
     key: 'measure',
     name: 'Fractions & Measure',
     badge: 'assets-runtime/unicorn/icons/heart-gem.webp',
     tint: ['#6fd3b4', '#2a8c8e'],
     sample: 'f1',
-    games: [['f1', 'Fractions'], ['q1', "What's the Fraction?"], ['u2', 'Big and Small Units'], ['a1', 'Cover It']]
+    games: [['f1', 'Fractions'], ['u2', 'Big and Small Units'], ['a1', 'Cover It']]
   }, {
     key: 'solve',
     name: 'Solve & Calculate',
     badge: 'assets-runtime/unicorn/icons/unicorn-flower.webp',
     tint: ['#bc97f7', '#7a3fc8'],
     sample: 'c1',
-    games: [['l2', 'Add & Subtract'], ['c1', 'Add & Take Away'], ['c2', 'Carry & Borrow'], ['aa1', 'Ask & Answer'], ['c5', 'Multiply'], ['p1', 'Number Crossword'], ['mh1', 'My Math Helper']]
+    games: [['c1', 'Add & Take Away'], ['aa1', 'Ask & Answer'], ['c5', 'Multiply'], ['p1', 'Number Crossword'], ['mh1', 'My Math Helper']]
   }]
 };
 
@@ -25500,12 +26112,175 @@ const MENU_SHELF_OF = {};
 MENU_THEME.shelves.forEach(s => s.games.forEach(g => {
   MENU_SHELF_OF[g[0]] = s.key;
 }));
+
+/* ══ MERGED CARDS (owner, 2026-11-24) ══
+   "i still think it's hard to navigate to the right one" ... "merges look good". Five
+   menu cards now each hold related games: the card opens its first game, and a small
+   switch in the game's top bar (MenuSetTabs, a picture and a word per game) moves between
+   them. Every game keeps its own id, route and #play- link -- only the menu card is gone
+   -- so nothing a child earned and no deep link changes. The pairs are different kinds
+   of play (a fraction toy and a fraction quiz; the times chart and the times quiz), not
+   one game at two sizes, which is why each keeps its own screen. */
+const MENU_SETS = {
+  n1: [['n1', '10'], ['n3', '100']],
+  f1: [['f1', 'Explore'], ['q1', 'Quiz']],
+  m1: [['m1', 'Practise'], ['m2', 'Chart'], ['s1', 'Count By']],
+  c1: [['c1', 'Add & Take Away'], ['c2', 'Carry & Borrow'], ['l2', 'Number Line']],
+  g1: [['g1', 'Which is Bigger?'], ['o1', 'Put in Order']]
+};
+const MENU_CARD_OF = {};
+Object.keys(MENU_SETS).forEach(k => MENU_SETS[k].forEach(m => {
+  MENU_CARD_OF[m[0]] = k;
+  if (!MENU_SHELF_OF[m[0]]) MENU_SHELF_OF[m[0]] = MENU_SHELF_OF[k];
+}));
+/* The App writes the current game and its setter here on every render, so the switch in
+   TopBar can reach them without threading props through thirty game screens. */
+const MENU_NAV = {
+  mode: null,
+  pick: null
+};
+function MenuSetTabs() {
+  const card = MENU_CARD_OF[MENU_NAV.mode];
+  if (!card || !MENU_NAV.pick) return null;
+  return /*#__PURE__*/React.createElement("div", {
+    className: "menu-set-tabs",
+    role: "group",
+    "aria-label": "Games in this set"
+  }, MENU_SETS[card].map(m => /*#__PURE__*/React.createElement("button", {
+    key: m[0],
+    className: `menu-set-tab${m[0] === MENU_NAV.mode ? ' on' : ''}`,
+    "aria-pressed": m[0] === MENU_NAV.mode,
+    "aria-label": m[1],
+    onClick: () => {
+      if (m[0] === MENU_NAV.mode) return;
+      Voice.stop();
+      Sound.tap();
+      MENU_NAV.pick(m[0]);
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "menu-set-pic"
+  }, /*#__PURE__*/React.createElement(GamePreview, {
+    id: m[0]
+  })), /*#__PURE__*/React.createElement("span", {
+    className: "menu-set-label"
+  }, m[1]))));
+}
+/* CARD VIEW (owner, 2026-11-24: "and also have card view"). Every card on one page, each
+   with its picture and name, coloured by its group, and the merged cards show their other
+   games as small pictures. The choice is remembered per world. */
+function useMenuView() {
+  const k = MENU_THEME.lastKey + '_view';
+  const [v, setV] = useState(() => {
+    try {
+      return localStorage.getItem(k) === 'cards' ? 'cards' : 'doors';
+    } catch (e) {
+      return 'doors';
+    }
+  });
+  const set = useCallback(n => {
+    setV(n);
+    try {
+      localStorage.setItem(k, n);
+    } catch (e) {}
+  }, [k]);
+  return [v, set];
+}
+function MenuViewToggle({
+  view,
+  setView
+}) {
+  const b = (v, label, shapes) => /*#__PURE__*/React.createElement("button", {
+    className: `mvt-btn${view === v ? ' on' : ''}`,
+    "aria-pressed": view === v,
+    "aria-label": label,
+    onClick: () => {
+      Sound.tap();
+      setView(v);
+    }
+  }, /*#__PURE__*/React.createElement("svg", {
+    viewBox: "0 0 24 24",
+    "aria-hidden": "true",
+    focusable: "false"
+  }, shapes));
+  return /*#__PURE__*/React.createElement("div", {
+    className: "menu-view-toggle",
+    role: "group",
+    "aria-label": "How to show the games"
+  }, b('doors', 'Groups', /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("rect", {
+    x: "3",
+    y: "3",
+    width: "8",
+    height: "8",
+    rx: "2"
+  }), /*#__PURE__*/React.createElement("rect", {
+    x: "13",
+    y: "3",
+    width: "8",
+    height: "8",
+    rx: "2"
+  }), /*#__PURE__*/React.createElement("rect", {
+    x: "3",
+    y: "13",
+    width: "8",
+    height: "8",
+    rx: "2"
+  }), /*#__PURE__*/React.createElement("rect", {
+    x: "13",
+    y: "13",
+    width: "8",
+    height: "8",
+    rx: "2"
+  }))), b('cards', 'All games', /*#__PURE__*/React.createElement(React.Fragment, null, [0, 1, 2].map(r => [0, 1, 2].map(c => /*#__PURE__*/React.createElement("rect", {
+    key: r * 3 + c,
+    x: 3 + c * 6.6,
+    y: 3 + r * 6.6,
+    width: "4.8",
+    height: "4.8",
+    rx: "1.2"
+  }))))));
+}
+function MenuAllCards({
+  onPlay,
+  launching
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    className: "menu-all"
+  }, MENU_THEME.shelves.map(s => s.games.map(g => /*#__PURE__*/React.createElement("button", {
+    key: g[0],
+    className: `menu-all-card${launching === g[0] ? ' launching' : launching ? ' dimmed' : ''}`,
+    style: {
+      '--d1': s.tint[0],
+      '--d2': s.tint[1]
+    },
+    onClick: () => {
+      if (launching) return;
+      onPlay(g[0]);
+    },
+    "aria-label": g[1]
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "mac-pic"
+  }, /*#__PURE__*/React.createElement(GamePreview, {
+    id: g[0]
+  }), /*#__PURE__*/React.createElement(CardSticker, {
+    id: g[0]
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "mac-name"
+  }, g[1]), MENU_SETS[g[0]] && /*#__PURE__*/React.createElement("div", {
+    className: "mac-more"
+  }, MENU_SETS[g[0]].filter(m => m[0] !== g[0]).map(m => /*#__PURE__*/React.createElement("span", {
+    key: m[0],
+    className: "mac-mini"
+  }, /*#__PURE__*/React.createElement(GamePreview, {
+    id: m[0]
+  }))))))));
+}
 function menuShelf(key) {
   return MENU_THEME.shelves.find(s => s.key === key) || null;
 }
 function menuGameName(id) {
   for (const s of MENU_THEME.shelves) for (const g of s.games) if (g[0] === id) return g[1];
-  return '';
+  const c = MENU_CARD_OF[id];
+  return c && c !== id ? menuGameName(c) : '';
 }
 /* Guarded both ways: a private window, or storage turned off, simply has no Play again. */
 function menuLastGame() {
@@ -25516,10 +26291,21 @@ function menuLastGame() {
     return null;
   }
 }
+function menuRecent() {
+  try {
+    const v = JSON.parse(localStorage.getItem(MENU_THEME.lastKey + '_recent') || '[]');
+    return Array.isArray(v) ? v.filter(id => MENU_SHELF_OF[id]).slice(0, 3) : [];
+  } catch (e) {
+    return [];
+  }
+}
+/* One entry per CARD: switching between a merged card's games keeps one place in the row. */
 function menuRememberGame(id) {
   if (!MENU_SHELF_OF[id]) return;
+  const card = x => MENU_CARD_OF[x] || x;
   try {
     localStorage.setItem(MENU_THEME.lastKey, id);
+    localStorage.setItem(MENU_THEME.lastKey + '_recent', JSON.stringify([id, ...menuRecent().filter(x => card(x) !== card(id))].slice(0, 3)));
   } catch (e) {}
 }
 function MenuPlayIcon({
@@ -25560,6 +26346,7 @@ function MenuDoors({
 }) {
   const last = useMemo(menuLastGame, []);
   const startId = last || MENU_THEME.startGame;
+  const more = useMemo(() => menuRecent().filter(id => id !== startId).slice(0, 2), [startId]);
   return /*#__PURE__*/React.createElement("div", {
     className: "menu-doors"
   }, MENU_THEME.shelves.map(s => {
@@ -25597,8 +26384,10 @@ function MenuDoors({
     }, /*#__PURE__*/React.createElement(GamePreview, {
       id: g[0]
     })))));
-  }), /*#__PURE__*/React.createElement("button", {
-    className: `menu-door md-again${launching === startId ? ' launching' : launching ? ' dimmed' : ''}`,
+  }), /*#__PURE__*/React.createElement("div", {
+    className: `menu-door md-again${launching === startId ? ' launching' : launching ? ' dimmed' : ''}`
+  }, /*#__PURE__*/React.createElement("button", {
+    className: "md-again-main",
     onClick: () => onPlay(startId),
     "aria-label": `${last ? 'Play again' : 'Start here'}: ${menuGameName(startId)}`
   }, /*#__PURE__*/React.createElement("div", {
@@ -25613,7 +26402,19 @@ function MenuDoors({
     className: "md-again-label"
   }, /*#__PURE__*/React.createElement(MenuPlayIcon, {
     again: !!last
-  }), /*#__PURE__*/React.createElement("span", null, last ? 'Play again' : 'Start here'))));
+  }), /*#__PURE__*/React.createElement("span", null, last ? 'Play again' : 'Start here'))), more.length > 0 && /*#__PURE__*/React.createElement("div", {
+    className: "md-minis md-recent"
+  }, more.map(id => /*#__PURE__*/React.createElement("button", {
+    key: id,
+    className: "md-mini md-recent-btn",
+    onClick: () => {
+      if (launching) return;
+      onPlay(id);
+    },
+    "aria-label": `Play again: ${menuGameName(id)}`
+  }, /*#__PURE__*/React.createElement(GamePreview, {
+    id: id
+  }))))));
 }
 function MenuShelfHead({
   shelf
@@ -25637,6 +26438,7 @@ function Home({
   shelf = null,
   setShelf = () => {}
 }) {
+  const [view, setView] = useMenuView();
   const [music, setMusic] = useState(() => Music.enabled());
   /* "Unicorn Math!", not "Magic Math!", since 2026-09-09. This screen called itself
      by the app's name while its browser title, and every card that reaches it, called
@@ -25702,8 +26504,16 @@ function Home({
     className: "menu-status"
   }, bouquets > 0 && /*#__PURE__*/React.createElement("div", {
     className: "home-sub"
-  }, /*#__PURE__*/React.createElement(BouquetIcon, null), " Bouquets collected: ", bouquets))), !open && /*#__PURE__*/React.createElement(MenuDoors, {
+  }, /*#__PURE__*/React.createElement(BouquetIcon, null), " Bouquets collected: ", bouquets))), !open && /*#__PURE__*/React.createElement(MenuViewToggle, {
+    view: view,
+    setView: setView
+  }), !open && view === 'doors' && /*#__PURE__*/React.createElement(MenuDoors, {
     onOpen: setShelf,
+    onPlay: id => {
+      Sound.tap();
+      onSelect(id);
+    }
+  }), !open && view === 'cards' && /*#__PURE__*/React.createElement(MenuAllCards, {
     onPlay: id => {
       Sound.tap();
       onSelect(id);
@@ -25809,19 +26619,6 @@ function Home({
     className: "mode-card-sub"
   }, "Both sides the same"), /*#__PURE__*/React.createElement(Stars, {
     count: 2
-  })), /*#__PURE__*/React.createElement("button", {
-    className: "mode-card mc-rose",
-    onClick: () => onSelect('o1')
-  }, /*#__PURE__*/React.createElement(GamePreview, {
-    id: "o1"
-  }), /*#__PURE__*/React.createElement(CardSticker, {
-    id: "o1"
-  }), /*#__PURE__*/React.createElement("div", {
-    className: "mode-card-label"
-  }, "Order the Numbers"), /*#__PURE__*/React.createElement("div", {
-    className: "mode-card-sub"
-  }, "Least to greatest"), /*#__PURE__*/React.createElement(Stars, {
-    count: 2
   })), STAR_SUMS_ON && /*#__PURE__*/React.createElement("button", {
     className: "mode-card mc-magic",
     onClick: () => {
@@ -25923,23 +26720,10 @@ function Home({
     id: "n1"
   }), /*#__PURE__*/React.createElement("div", {
     className: "mode-card-label"
-  }, "Make 10"), /*#__PURE__*/React.createElement("div", {
+  }, "Make 10 & 100"), /*#__PURE__*/React.createElement("div", {
     className: "mode-card-sub"
   }, "Fill it up, or fly away!"), /*#__PURE__*/React.createElement(Stars, {
     count: 1
-  })), /*#__PURE__*/React.createElement("button", {
-    className: "mode-card mc-magic",
-    onClick: () => onSelect('n3')
-  }, /*#__PURE__*/React.createElement(GamePreview, {
-    id: "n3"
-  }), /*#__PURE__*/React.createElement(CardSticker, {
-    id: "n3"
-  }), /*#__PURE__*/React.createElement("div", {
-    className: "mode-card-label"
-  }, "Make 100"), /*#__PURE__*/React.createElement("div", {
-    className: "mode-card-sub"
-  }, "Fill the hundred!"), /*#__PURE__*/React.createElement(Stars, {
-    count: 2
   })), /*#__PURE__*/React.createElement("button", {
     className: "mode-card mc-rose",
     onClick: () => onSelect('y1')
@@ -25971,32 +26755,6 @@ function Home({
   }, "You pick how big"), /*#__PURE__*/React.createElement(Stars, {
     count: 2
   })), /*#__PURE__*/React.createElement("button", {
-    className: "mode-card mc-rose",
-    onClick: () => onSelect('s1')
-  }, /*#__PURE__*/React.createElement(GamePreview, {
-    id: "s1"
-  }), /*#__PURE__*/React.createElement(CardSticker, {
-    id: "s1"
-  }), /*#__PURE__*/React.createElement("div", {
-    className: "mode-card-label"
-  }, "Count By"), /*#__PURE__*/React.createElement("div", {
-    className: "mode-card-sub"
-  }, "2, 4, 6\u2026"), /*#__PURE__*/React.createElement(Stars, {
-    count: 2
-  })), /*#__PURE__*/React.createElement("button", {
-    className: "mode-card mc-pink",
-    onClick: () => onSelect('m2')
-  }, /*#__PURE__*/React.createElement(GamePreview, {
-    id: "m2"
-  }), /*#__PURE__*/React.createElement(CardSticker, {
-    id: "m2"
-  }), /*#__PURE__*/React.createElement("div", {
-    className: "mode-card-label"
-  }, "Table Chart"), /*#__PURE__*/React.createElement("div", {
-    className: "mode-card-sub"
-  }, "Tap a square"), /*#__PURE__*/React.createElement(Stars, {
-    count: 1
-  })), /*#__PURE__*/React.createElement("button", {
     className: "mode-card mc-magic",
     onClick: () => onSelect('d1')
   }, /*#__PURE__*/React.createElement(GamePreview, {
@@ -26026,19 +26784,6 @@ function Home({
     className: "mode-card-sub"
   }, "Tap the pieces"), /*#__PURE__*/React.createElement(Stars, {
     count: 1
-  })), /*#__PURE__*/React.createElement("button", {
-    className: "mode-card mc-rose",
-    onClick: () => onSelect('q1')
-  }, /*#__PURE__*/React.createElement(GamePreview, {
-    id: "q1"
-  }), /*#__PURE__*/React.createElement(CardSticker, {
-    id: "q1"
-  }), /*#__PURE__*/React.createElement("div", {
-    className: "mode-card-label"
-  }, "What's the Fraction?"), /*#__PURE__*/React.createElement("div", {
-    className: "mode-card-sub"
-  }, "Count the lit parts"), /*#__PURE__*/React.createElement(Stars, {
-    count: 2
   })), /*#__PURE__*/React.createElement("button", {
     className: "mode-card mc-pink",
     onClick: () => onSelect('u2')
@@ -26070,17 +26815,6 @@ function Home({
   }, /*#__PURE__*/React.createElement("div", {
     className: "mode-row has-badge"
   }, /*#__PURE__*/React.createElement("button", {
-    className: "mode-card mc-magic",
-    onClick: () => onSelect('l2')
-  }, /*#__PURE__*/React.createElement(GamePreview, {
-    id: "l2"
-  }), /*#__PURE__*/React.createElement(CardSticker, {
-    id: "l2"
-  }), /*#__PURE__*/React.createElement("div", {
-    className: "mode-card-label"
-  }, "Add & Subtract"), /*#__PURE__*/React.createElement(Stars, {
-    count: 2
-  })), /*#__PURE__*/React.createElement("button", {
     className: "mode-card mc-rose",
     onClick: () => onSelect('c1')
   }, /*#__PURE__*/React.createElement(GamePreview, {
@@ -26094,19 +26828,6 @@ function Home({
   }, "Column style"), /*#__PURE__*/React.createElement(Stars, {
     count: 2
   })), /*#__PURE__*/React.createElement("button", {
-    className: "mode-card mc-magic",
-    onClick: () => onSelect('c2')
-  }, /*#__PURE__*/React.createElement(GamePreview, {
-    id: "c2"
-  }), /*#__PURE__*/React.createElement(CardSticker, {
-    id: "c2"
-  }), /*#__PURE__*/React.createElement("div", {
-    className: "mode-card-label"
-  }, "Carry & Borrow"), /*#__PURE__*/React.createElement("div", {
-    className: "mode-card-sub"
-  }, "For big kids!"), /*#__PURE__*/React.createElement(Stars, {
-    count: 3
-  }), /*#__PURE__*/React.createElement(BigKidBadge, null)), /*#__PURE__*/React.createElement("button", {
     className: "mode-card mc-rose",
     onClick: () => onSelect('aa1'),
     "aria-label": "Ask and Answer. Make a question for another player"
@@ -26176,6 +26897,8 @@ function App() {
       return null;
     }
   });
+  MENU_NAV.mode = mode;
+  MENU_NAV.pick = setMode;
   // Garden (30 places, a bud then a bloom each: full at 60) is per-game by design: kids fill it fresh each game.
   // Full gardens convert to bouquets, which persist forever (localStorage).
   const [flowers, setFlowers] = useState(0);
@@ -26228,6 +26951,8 @@ function App() {
     Voice.muted = muted;
     Music.setMuted(muted);
     Clips.load();
+    RobotWords.load();
+    CastWords.load();
     Music.init();
   }, []);
   /* Tell Clips which screen we are on, so a half-rendered mode stays all-robot
@@ -26306,18 +27031,21 @@ function App() {
     setScore: setScore('l2')
   }));
   if (mode === 'c1') return /*#__PURE__*/React.createElement(ColumnMath, _extends({
+    key: "c1",
     cardId: "c1"
   }, shared, {
     score: scores.c1,
     setScore: setScore('c1')
   }));
   if (mode === 'c2') return /*#__PURE__*/React.createElement(ColumnMath, _extends({
+    key: "c2",
     cardId: "c2"
   }, shared, {
     score: scores.c2,
     setScore: setScore('c2')
   }));
   if (mode === 'c5') return /*#__PURE__*/React.createElement(ColumnMath, _extends({
+    key: "c5",
     cardId: "c5"
   }, shared, {
     score: scores.c5,

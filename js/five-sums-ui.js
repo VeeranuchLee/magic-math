@@ -126,10 +126,10 @@ function replay(){
   render();
 }
 
-const CORNER_ART={space:'assets/space/icons/rainbow-star.png',garden:'assets/unicorn/icons/flower-pink.png'};
+const CORNER_ART={space:'assets/space/icons/rainbow-star.webp',garden:'assets/unicorn/icons/flower-pink.webp'};
 const CELEBRATION_ART={
-  space:{double:['assets/space/icons/sparkle-blue.png','assets/space/icons/sparkle-purple.png'],grand:['assets/space/icons/glowstar-gold.png','assets/space/icons/glowstar-purple.png','assets/space/icons/trophy.png'],line:['assets/space/icons/sparkle-green.png']},
-  garden:{double:['assets/unicorn/icons/flower-blue.png','assets/unicorn/icons/flower-coral.png'],grand:['assets/unicorn/icons/bouquet.png','assets/unicorn/icons/rainbow.png','assets/unicorn/icons/flower-purple.png'],line:['assets/unicorn/icons/sparkle.png']}
+  space:{double:['assets/space/icons/sparkle-blue.webp','assets/space/icons/sparkle-purple.webp'],grand:['assets/space/icons/glowstar-gold.webp','assets/space/icons/glowstar-purple.webp','assets/space/icons/trophy.webp'],line:['assets/space/icons/sparkle-green.webp']},
+  garden:{double:['assets/unicorn/icons/flower-blue.webp','assets/unicorn/icons/flower-coral.webp'],grand:['assets/unicorn/icons/bouquet.webp','assets/unicorn/icons/rainbow.webp','assets/unicorn/icons/flower-purple.webp'],line:['assets/unicorn/icons/sparkle.webp']}
 };
 function spritesRow(theme,celebration){
   const art=CELEBRATION_ART[theme][celebration]||[];

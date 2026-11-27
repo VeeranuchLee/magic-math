@@ -323,7 +323,10 @@ importScripts("./cache-list.js"); // defines self.__WARM_IMAGES
 // this branch; keep one release bump for the combined candidate.
 // v70 2026-10-28: portrait world-menu cards stay inside their grid tracks, and
 //        Mermaid Tap or Wait uses the Mermaid underwater board and shell theme.
-const CACHE_NAME = "magic-math-v71";
+// v72 2026-11-01: What's Missing? (Fill the Right Number) gets the hint ladder in all three
+//   skins -- the same fact written from the other side after 2 misses, the faint answer
+//   and a MISS_HINT line after 3 (2026-11-01 audit; it had no miss counter at all).
+const CACHE_NAME = "magic-math-v72";
 
 const SHELL = [
   "./",
