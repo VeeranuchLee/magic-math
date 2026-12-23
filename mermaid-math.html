@@ -28,6 +28,7 @@
   <script src="./vendor/react-18.3.1.production.min.js"></script>
   <script src="./vendor/react-dom-18.3.1.production.min.js"></script>
   <script src="./js/tap-wait-engine.js"></script>
+  <script src="./js/v1218-voice.js"></script>
   <script src="./js/tap-wait-math.js"></script>
   <script src="./js/big-small-units.js"></script>
   <script src="./ask-answer-logic.js"></script>
@@ -177,6 +178,28 @@
       .menu-shelf.shelf-n5 .mode-card,.menu-shelf.shelf-n6 .mode-card,.menu-shelf.shelf-n7 .mode-card{padding:16px 12px 12px;gap:6px}
     }
     .home-menu .ai-note{margin:0 auto 2px;flex:0 0 auto;font-size:.68rem;line-height:1.35}
+    /* Scene menu (step 2, 2026-11-30): one place per shelf -- a landmark picture with a pale
+       Playroom-style badge above it (the shelf's game pictures + its name). */
+    .menu-scene{flex:1 1 auto;min-height:0;width:100%;max-width:1100px;position:relative;--ms-art:clamp(72px,15vmin,150px)}
+    .ms-place{-webkit-appearance:none;appearance:none;font:inherit;background:none;border:0;padding:4px;margin:0;position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;animation:msPop .5s cubic-bezier(.3,1.5,.5,1) both;animation-delay:var(--d,0s);transition:opacity .3s}
+    .ms-place:active .ms-art,.ms-place:active .ms-again-card{transform:translateY(3px) scale(.95)}
+    .ms-busy .ms-place:not(.launching){opacity:.45}
+    .ms-place.launching{animation:msLaunch 1s ease-in forwards}
+    @keyframes msPop{from{transform:translate(-50%,-50%) scale(.6);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+    @keyframes msLaunch{0%{transform:translate(-50%,-50%) scale(1)}30%{transform:translate(-50%,-50%) scale(1.08)}100%{transform:translate(-50%,-50%) scale(1.03)}}
+    .ms-art{display:block;width:calc(var(--ms-art) * var(--w,1));height:var(--ms-art);object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35));transition:transform .12s;pointer-events:none;user-select:none;-webkit-user-select:none}
+    .ms-badge{display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 7px 4px;border-radius:16px;background:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(20,24,60,.22);max-width:230px}
+    .ms-minis{display:flex;flex-wrap:wrap;justify-content:center;gap:3px}
+    .ms-mini{display:flex;pointer-events:none}
+    .ms-mini .gp{zoom:.36;box-shadow:none}
+    .ms-name{font-weight:900;font-size:clamp(.78rem,1.9vmin,.98rem);line-height:1.08;color:var(--menu-ink,#3b2a9e);text-align:center;white-space:nowrap}
+    .ms-again-card{position:relative;display:flex;padding:6px;border-radius:20px;background:rgba(255,255,255,.9);border:3px solid #fff;box-shadow:0 5px 0 rgba(0,0,0,.16),0 8px 18px rgba(0,0,0,.2);transition:transform .12s}
+    .ms-again-card .gp{zoom:.9}
+    .ms-again-card .card-sticker{top:-14px;right:-16px;width:42px}
+    .ms-again-label{display:flex;align-items:center;gap:7px;padding:4px 12px 4px 4px;border-radius:999px;background:rgba(255,255,255,.9);color:var(--menu-ink,#3b2a9e);font-weight:900;font-size:1.05rem;line-height:1;white-space:nowrap;box-shadow:0 2px 8px rgba(20,24,60,.2)}
+    .ms-again-label .md-play-svg{width:30px;height:30px;padding:6px}
+    @media (orientation:portrait){.menu-scene{--ms-art:clamp(70px,14vmin,128px)}}
+    @media (prefers-reduced-motion:reduce){.ms-place,.ms-place.launching{animation:none}}
     /* ── END MENU DOORS CSS ── */
     /* ── GAME PREVIEW ──
        A miniature of the screen the child is about to see, not a mascot. Six games is
@@ -3401,6 +3424,10 @@ const Voice = {
      hence `settled`, which makes onend and the net mutually exclusive so a line can
      never be advanced twice. */
   lines(parts) {
+    // The 12-18 clips (js/v1218-voice.js) use their own player: the journey voice stops them first.
+    try {
+      window.V1218 && window.V1218.stop();
+    } catch (e) {}
     const done = this._pending;
     this._pending = null;
     if (this.muted) return;
@@ -26074,6 +26101,51 @@ const MENU_THEME = {
   vars: {
     '--menu-ink': '#5b47c4'
   },
+  /* The scene menu's places (step 2, 2026-11-30): percent of the stage, landscape `l` and
+     portrait `p`, optional third number = width factor for a wide picture. */
+  scene: {
+    places: {
+      play: {
+        art: 'assets-runtime/mermaid/icons/shell-treasure-chest.webp',
+        l: [12, 30],
+        p: [27, 12]
+      },
+      count: {
+        art: 'assets-runtime/mermaid/icons/shell-clam-pearl.webp',
+        l: [37, 25],
+        p: [73, 15]
+      },
+      patterns: {
+        art: 'assets-runtime/mermaid/icons/shell-nautilus.webp',
+        l: [63, 30],
+        p: [27, 37]
+      },
+      make: {
+        art: 'assets-runtime/mermaid/icons/shell-conch.webp',
+        l: [88, 25],
+        p: [73, 40]
+      },
+      times: {
+        art: 'assets-runtime/mermaid/icons/starfish.webp',
+        l: [12, 76],
+        p: [27, 62]
+      },
+      measure: {
+        art: 'assets-runtime/mermaid/icons/shell-scallop.webp',
+        l: [37, 71],
+        p: [73, 65]
+      },
+      solve: {
+        art: 'assets-runtime/mermaid/icons/shell-sand-dollar.webp',
+        l: [63, 76],
+        p: [27, 87]
+      }
+    },
+    again: {
+      l: [88, 71],
+      p: [73, 88]
+    }
+  },
   shelves: [{
     key: 'play',
     name: 'Play & Explore',
@@ -26206,11 +26278,13 @@ function MenuSetTabs() {
    games as small pictures. The choice is remembered per world. */
 function useMenuView() {
   const k = MENU_THEME.lastKey + '_view';
+  /* The scene is the first view (step 2); a remembered Groups or All games still wins. */
   const [v, setV] = useState(() => {
     try {
-      return localStorage.getItem(k) === 'cards' ? 'cards' : 'doors';
+      const s = localStorage.getItem(k);
+      return s === 'cards' || s === 'doors' ? s : 'scene';
     } catch (e) {
-      return 'doors';
+      return 'scene';
     }
   });
   const set = useCallback(n => {
@@ -26242,7 +26316,13 @@ function MenuViewToggle({
     className: "menu-view-toggle",
     role: "group",
     "aria-label": "How to show the games"
-  }, b('doors', 'Groups', /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("rect", {
+  }, b('scene', 'Places', /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("path", {
+    d: "M2 20l6-9 4 5 3-4 7 8z"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "17",
+    cy: "6",
+    r: "2.6"
+  }))), b('doors', 'Groups', /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("rect", {
     x: "3",
     y: "3",
     width: "8",
@@ -26452,6 +26532,104 @@ function MenuDoors({
     id: id
   }))))));
 }
+/* ══ SCENE (owner, 2026-11-24, menu step 2) ══
+   "how about we make bg image that represent each game? , then we have the game when tap
+   on that part of the pic? and also have card view" ... "small set per place and with
+   small icon on top too (similar to main menu)". One PLACE per shelf: a landmark picture
+   with a small pale badge above it holding the shelf's game pictures and its name, the
+   way the Playroom pins a badge on each painted object. Tapping anywhere on the place
+   opens the same shelf a door opens, so nothing behind it changes.
+
+   Where each place sits, and its picture, is this world's MENU_THEME.scene: percent of
+   the stage, one layout for landscape and one for portrait, plus a size factor. The
+   first pictures are art each world already ships (Space's planets, the unicorn
+   meadow's flowers, the mermaid's shells); a painted plate can replace them later as a
+   change to MENU_THEME alone. */
+function useMenuLandscape() {
+  const q = '(orientation: landscape)';
+  const [l, setL] = useState(() => typeof matchMedia === 'function' && matchMedia(q).matches);
+  useEffect(() => {
+    if (typeof matchMedia !== 'function') return;
+    const m = matchMedia(q);
+    const f = () => setL(m.matches);
+    if (m.addEventListener) m.addEventListener('change', f);else m.addListener(f);
+    return () => {
+      if (m.removeEventListener) m.removeEventListener('change', f);else m.removeListener(f);
+    };
+  }, []);
+  return l;
+}
+function MenuScene({
+  onOpen,
+  onPlay,
+  launching
+}) {
+  const sc = MENU_THEME.scene;
+  const land = useMenuLandscape();
+  const last = useMemo(menuLastGame, []);
+  const startId = last || MENU_THEME.startGame;
+  const at = (p, i) => {
+    const v = land ? p.l : p.p;
+    return {
+      '--x': v[0] + '%',
+      '--y': v[1] + '%',
+      '--w': v[2] || 1,
+      '--d': (i * .06).toFixed(2) + 's'
+    };
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    className: `menu-scene${launching ? ' ms-busy' : ''}`
+  }, MENU_THEME.shelves.map((s, i) => {
+    const p = sc.places[s.key];
+    if (!p) return null;
+    return /*#__PURE__*/React.createElement("button", {
+      key: s.key,
+      className: "ms-place",
+      "data-shelf": s.key,
+      style: at(p, i),
+      onClick: () => {
+        if (launching) return;
+        Sound.tap();
+        onOpen(s.key);
+      },
+      "aria-label": `${s.name}: ${s.games.map(g => g[1]).join(', ')}`
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "ms-badge"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "ms-minis"
+    }, s.games.map(g => /*#__PURE__*/React.createElement("span", {
+      key: g[0],
+      className: "ms-mini"
+    }, /*#__PURE__*/React.createElement(GamePreview, {
+      id: g[0]
+    })))), /*#__PURE__*/React.createElement("span", {
+      className: "ms-name"
+    }, s.name)), /*#__PURE__*/React.createElement("img", {
+      className: "ms-art",
+      src: p.art,
+      alt: "",
+      draggable: "false"
+    }));
+  }), /*#__PURE__*/React.createElement("button", {
+    className: `ms-place ms-again${launching === startId ? ' launching' : ''}`,
+    style: at(sc.again, MENU_THEME.shelves.length),
+    onClick: () => {
+      if (launching) return;
+      onPlay(startId);
+    },
+    "aria-label": `${last ? 'Play again' : 'Start here'}: ${menuGameName(startId)}`
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "ms-again-card"
+  }, /*#__PURE__*/React.createElement(GamePreview, {
+    id: startId
+  }), /*#__PURE__*/React.createElement(CardSticker, {
+    id: startId
+  })), /*#__PURE__*/React.createElement("span", {
+    className: "ms-again-label"
+  }, /*#__PURE__*/React.createElement(MenuPlayIcon, {
+    again: !!last
+  }), /*#__PURE__*/React.createElement("span", null, last ? 'Play again' : 'Start here'))));
+}
 function MenuShelfHead({
   shelf
 }) {
@@ -26543,6 +26721,12 @@ function Home({
   }, /*#__PURE__*/React.createElement(BouquetIcon, null), " Treasure chests: ", bouquets))), !open && /*#__PURE__*/React.createElement(MenuViewToggle, {
     view: view,
     setView: setView
+  }), !open && view === 'scene' && /*#__PURE__*/React.createElement(MenuScene, {
+    onOpen: setShelf,
+    onPlay: id => {
+      Sound.tap();
+      onSelect(id);
+    }
   }), !open && view === 'doors' && /*#__PURE__*/React.createElement(MenuDoors, {
     onOpen: setShelf,
     onPlay: id => {

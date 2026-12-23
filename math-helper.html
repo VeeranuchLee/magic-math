@@ -87,11 +87,52 @@ const STEP_RULE_LINES=Object.freeze({
   divideLeft:"Start division at the left.",divideGroups:"Find how many whole groups fit.",bringDown:"Bring down the next digit.",
   remainder:"The remainder is what is left after the last whole group."
 });
-const narration={texts:new Map(),audio:null,queue:[]};
+const narration={texts:new Map(),audio:null,queue:[],token:0};
+const V1218_TEXT={
+  "You choose the question. Help waits until you ask.":"you-choose-the-question-help-waits-until-4473a0",
+  "Type a number, an operation, and another number.":"type-a-number-an-operation-and-another-n-f88b33",
+  "New question":"new-question-10c979",
+  "Make a sum!":"make-a-sum-1d2b24",
+  "Choose two numbers and a maths sign. I will stay beside you while you work it out.":"choose-two-numbers-and-a-maths-sign-i-wi-340930",
+  "Show Next Step":"show-next-step-f4406b",
+  "Check My Work":"check-my-work-217ad5",
+  "Explain Why":"explain-why-6a486d",
+  "Guide Me":"guide-me-8727a5"
+};
+for(const [text,id] of Object.entries(V1218_TEXT))narration.texts.set(text,`assets-runtime/narration/v1218/${id}.m4a`);
+const WELCOME=["You choose the question. Help waits until you ask.","Type a number, an operation, and another number.","Make a sum!","Choose two numbers and a maths sign. I will stay beside you while you work it out."];
+const HELP_LABEL={show:"Show Next Step",check:"Check My Work",why:"Explain Why",guide:"Guide Me"};
+const NEW_QUESTION_LINE="New question";
+let welcomeSaid=false, pendingLabel="", helpSpoke=false;
 async function loadNarration(){for(const set of ["shared","math-helper"]){try{const data=await fetch(`assets-runtime/narration/${set}/clips.json`).then(r=>r.ok?r.json():Promise.reject());for(const [text,id] of Object.entries(data.texts||data.renderedTexts||{}))narration.texts.set(text,`assets-runtime/narration/${set}/${id}.m4a`)}catch(e){}}try{const data=await fetch("assets-runtime/narration/times-tables/clips.json").then(r=>r.ok?r.json():Promise.reject());const have=new Set(data.clips||[]);for(let digit=0;digit<=9;digit+=1){const id=`tt-n-${digit}`;if(have.has(id))narration.texts.set(String(digit),`assets-runtime/narration/times-tables/${id}.m4a`)}}catch(e){}}
-function playNextVoice(){const text=narration.queue.shift();if(!text)return;const src=narration.texts.get(text);if(!src){playNextVoice();return}try{narration.audio?.pause();narration.audio=new Audio(src);narration.audio.addEventListener("ended",playNextVoice,{once:true});narration.audio.play().catch(playNextVoice)}catch(e){playNextVoice()}}
-function speak(text){narration.queue=[text];playNextVoice()}
-function speakSequence(lines){narration.queue=lines.filter(Boolean);playNextVoice()}
+function beginVoice(lines){
+  helpSpoke=true;
+  narration.token+=1;
+  const my=narration.token;
+  narration.queue=(lines||[]).filter(Boolean);
+  if(pendingLabel)narration.queue.unshift(pendingLabel);
+  const a=narration.audio||(narration.audio=new Audio());
+  a.onended=null; a.onerror=null;
+  try{a.pause();}catch(e){}
+  stepVoice(my);
+}
+function stepVoice(my){
+  if(my!==narration.token||document.hidden)return;
+  let text="";
+  while(narration.queue.length){text=narration.queue.shift();if(narration.texts.get(text))break;text="";}
+  if(!text)return;
+  const src=narration.texts.get(text);
+  const a=narration.audio;
+  let stepped=false;
+  const step=()=>{if(stepped||my!==narration.token)return;stepped=true;stepVoice(my);};
+  a.onended=step; a.onerror=step;
+  try{a.pause();}catch(e){}
+  a.muted=false; a.src=src;
+  const play=a.play();
+  if(play&&play.catch)play.catch(()=>{});
+}
+function speak(text){beginVoice(text?[text]:[])}
+function speakSequence(lines){beginVoice(lines)}
 function stepRuleKind(step,context="current"){
   if(!step)return "";
   if(step.id.startsWith("add-"))return step.calculation?.carryOut?"carry":"addPlace";
@@ -110,7 +151,7 @@ function questionText(){ return `${entry.a}${entry.op ? ` ${entry.op} ` : ""}${e
 function updateReadout(message){ readout.innerHTML = message ? `<span class="empty">${message}</span>` : questionText() || '<span class="empty">Type a number, an operation, and another number.</span>'; }
 function questionKey(value){
   if(problem && (/^\d$/.test(value) || value==="back")){writeSelected(value);return}
-  if (/^\d$/.test(value)) { const side = entry.op ? "b" : "a",first=!entry.a&&!entry.b;if(first)speakSequence([VOICE_LINES.title,VOICE_LINES.typeQuestion]);else speak(value==="0"?VOICE_LINES.zero:value);if(entry[side].length < 4) entry[side] += value; }
+  if (/^\d$/.test(value)) { const side = entry.op ? "b" : "a",first=!entry.a&&!entry.b;if(first){if(!welcomeSaid){welcomeSaid=true;speakSequence(WELCOME);}}else speak(value==="0"?VOICE_LINES.zero:value);if(entry[side].length < 4) entry[side] += value; }
   else if (["+","-","×","÷"].includes(value) && entry.a) entry.op = value;
   else if (value === "back") { const side = entry.b ? "b" : entry.op ? "op" : "a"; entry[side] = entry[side].slice(0,-1); }
   else if (value === "clear") entry = { a:"",op:"",b:"" };
@@ -173,7 +214,7 @@ function render(){
 }
 function renderWelcome(){notebook.innerHTML='<div class="welcome"><h2>Make a sum!</h2><p>Choose two numbers and a maths sign. I will stay beside you while you work it out.</p></div>'}
 function resetQuestion(){problem=null;work={};selected=null;entry={a:"",op:"",b:""};document.body.classList.remove("solving");$("#questionKeys").classList.remove("workspace");$("#questionBar").append($("#questionKeys"));$("#topNewQuestion").hidden=true;updateReadout();renderWelcome()}
-$("#topNewQuestion").addEventListener("click",resetQuestion);
+$("#topNewQuestion").addEventListener("click",()=>{resetQuestion();speak(NEW_QUESTION_LINE);});
 function stepFor(cell){return problem.steps.find(step=>step.cells.some(item=>item.id===cell?.id))}
 function message(text,kind="",voiceText=[]){const el=$("#stepNote");if(el){el.textContent=text;el.className=`step-note ${kind}`}const bubble=$("#guideSpeech");if(bubble)bubble.textContent=text;const lines=Array.isArray(voiceText)?voiceText:[voiceText];if(lines.some(Boolean))speakSequence(lines)}
 function revealStep(step){step.cells.forEach(c=>{if(work[c.id]!==c.expected)work[c.id]=c.expected});render();message(`${step.title}: ${step.instruction}`,"teach")}
@@ -192,7 +233,26 @@ function help(action){
     if(result.wrong.length){const wrong=result.wrong[0],wrongStep=stepFor({id:wrong});const count=(misses.get(wrongStep.id)||0)+1;misses.set(wrongStep.id,count);if(count>=3){work[wrong]=allCells().find(c=>c.id===wrong).expected;render();message(`This box is ${work[wrong]}. Keep your correct boxes.`,"teach",[correctLead,VOICE_LINES.showStep,stepRuleLine(wrongStep,"help")])}else{message(count===2?wrongStep.why:`Check this box: ${wrongStep.errorKind}.`,count===2?"teach":"",[correctLead,count===2?VOICE_LINES.why:VOICE_LINES.checkAgain,stepRuleLine(wrongStep,"help")]);selectCell(wrong,false)}}else if(result.complete)message(VOICE_LINES.allCorrect,"good",[correctLead,VOICE_LINES.allCorrect]);else{message(VOICE_LINES.filledCorrect,"good",[correctLead,VOICE_LINES.filledCorrect,stepRuleLine(step,"current")]);selectCell(next.id,false)}
   }
 }
-document.querySelectorAll("[data-help]").forEach(button=>button.addEventListener("click",()=>help(button.dataset.help)));
+document.querySelectorAll("[data-help]").forEach(button=>button.addEventListener("click",()=>{
+  pendingLabel=HELP_LABEL[button.dataset.help]||"";
+  helpSpoke=false;
+  help(button.dataset.help);
+  if(!helpSpoke&&pendingLabel){const only=pendingLabel;pendingLabel="";speak(only);}
+  else pendingLabel="";
+}));
+document.addEventListener("pointerdown",ev=>{
+  const t=ev.target;
+  if(!t||!t.closest)return;
+  if(t.closest("[data-q],[data-help],#topNewQuestion,a"))return;
+  if(welcomeSaid)return;
+  welcomeSaid=true;
+  speakSequence(WELCOME);
+},true);
+document.addEventListener("visibilitychange",()=>{
+  if(!document.hidden)return;
+  narration.token+=1; narration.queue=[];
+  try{narration.audio&&narration.audio.pause();}catch(e){}
+});
 
 const scratch=$("#scratch"),canvas=$("#scratchCanvas"),ctx=canvas.getContext("2d");let drawing=false,last=null,colour="#334d8f",pen=6,eraser=false,sizeIndex=0;const strokes=[];const sizes=["small","medium","large"];
 function resizeCanvas(){const rect=canvas.getBoundingClientRect(),ratio=Math.max(1,devicePixelRatio||1);canvas.width=Math.round(rect.width*ratio);canvas.height=Math.round(rect.height*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);ctx.lineCap="round";ctx.lineJoin="round";replay()}

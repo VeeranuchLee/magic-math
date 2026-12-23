@@ -131,6 +131,25 @@
     </div>
   </div>
 </main>
+<script src="./js/v1218-voice.js"></script>
+<script>
+/* The subtitle is the one line on this page a child can read. Speak it once,
+   on the first tap that stays here. A world door is a link, so that tap leaves
+   instead. sm_muted is the worlds' speaker; menu music has its own switch. */
+(function () {
+  var said = false;
+  document.addEventListener("pointerdown", function (ev) {
+    if (said) return;
+    var t = ev.target;
+    if (t && t.closest && t.closest("a")) return;
+    said = true;
+    var off = false;
+    try { off = localStorage.getItem("sm_muted") === "1"; } catch (e) {}
+    if (off || !window.V1218) return;
+    window.V1218.say("pick-your-world-and-play-908cfe");
+  }, true);
+})();
+</script>
 <script src="./js/math-hub.js"></script>
 <script>
 /* ══ MENU MUSIC ══
@@ -142,9 +161,9 @@
    enjoy.
 
    NO DUCKING. The worlds drop the bed to 0.055 while a line is spoken, and poll every
-   180 ms to know when. Nothing on this page speaks — there is no Voice here and nothing
-   to duck under — so there is no second level and no poll. FULL is the only volume this
-   module has.
+   180 ms to know when. The hub speaks one line, the subtitle, through js/v1218-voice.js.
+   That player is its own element. This module still has no second level and no poll.
+   FULL is the only volume this module has.
 
    NO `wanted` EITHER. In a world that flag means "the child is on the menu screen, not
    in a game". This page IS the menu screen and has nowhere else to be.

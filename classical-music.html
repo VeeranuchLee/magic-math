@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <script src="audio-wake.js"></script>
+<script src="js/v1218-voice.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Little Maestro</title>
@@ -649,6 +650,10 @@ function uiIcon(kind) {
 // MODE SWITCH
 // ─────────────────────────────────────────────
 function setMode(mode) {
+  if (window.V1218) {
+    if (mode === "teach") window.V1218.say("teach-me-7818e7");
+    else if (mode === "quiz") window.V1218.say("quiz-time-8a47c1");
+  }
   currentMode = mode;
   document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
   document.querySelector(`.mode-btn.${mode}`).classList.add('active');
@@ -656,6 +661,17 @@ function setMode(mode) {
   document.getElementById('quiz-mode').style.display  = mode === 'quiz'  ? '' : 'none';
   if (mode === 'quiz') startQuiz();
 }
+/* Title and tagline are on screen together. Speak them on the first tap that
+   stays here. A mode button says its own name instead. */
+let maestroSaid = false;
+document.addEventListener("pointerdown", function (ev) {
+  if (maestroSaid) return;
+  var t = ev.target;
+  if (!t || !t.closest) return;
+  if (t.closest("a, .mode-btn")) return;
+  maestroSaid = true;
+  if (window.V1218) window.V1218.sayAll(["little-maestro-6bc4d5", "discover-classical-music-listen-learn-pl-796793"]);
+}, true);
 
 // ─────────────────────────────────────────────
 // TEACH MODE

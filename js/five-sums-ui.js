@@ -19,6 +19,23 @@ const state={
  * id stays 'challenge' so engine/help-level logic is unchanged. */
 const HELP_LABELS={learn:'Learn',normal:'Normal',challenge:'Expert'};
 const VOICE={start:'Place number tiles in one line. Make the target sum.',hint:'Add the numbers in your line. What number do you still need?',reveal:'Try the glowing square and tile.',win:'Great sum!'};
+/* Exact status sentences that have a just-in-case clip. Anything built from
+   the numbers ("That line makes 8") is left silent. */
+const SUM_LINE={
+  'Place at least one tile.':'place-at-least-one-tile-3bb07d',
+  'That square already has a number.':'that-square-already-has-a-number-ccbc22',
+  'Keep every tile on the board.':'keep-every-tile-on-the-board-896481',
+  'Use each square once.':'use-each-square-once-ab0ddc',
+  'Tiles in one turn must make one straight line.':'tiles-in-one-turn-must-make-one-straight-26bd33',
+  'Fill every square between your tiles.':'fill-every-square-between-your-tiles-9ea187',
+  'Join the growing number path.':'join-the-growing-number-path-5dc6c8',
+  'Make a line with at least two numbers.':'make-a-line-with-at-least-two-numbers-2b5bce',
+  'Challenge lines can have no more than 5 tiles.':'challenge-lines-can-have-no-more-than-5-dc9fef',
+  'Start on the glowing middle square.':'start-on-the-glowing-middle-square-dfd5cf',
+  'Build one straight line. Add the numbers to reach the target.':'build-one-straight-line-add-the-numbers-5b0887',
+  'Try this glowing move.':'try-this-glowing-move-51f63f'
+};
+function saySums(ids){if(ids.length&&window.V1218)window.V1218.sayAll(ids);}
 const REPLAY_ICON='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12a8 8 0 1 1-2.3-5.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 function sfx(kind){
@@ -96,7 +113,12 @@ function submit(){
     const hintRack=state.rack.map((n,i)=>{if(n!=null)return n;const p=state.pending.find(p=>p.rackIndex===i);return p?p.value:null;});
     const h=hintFor(state.misses,findMove(hintBoard,hintRack,state.mode));
     if(h){state.message+=' '+h.text; if(h.level===3)state.reveal=h.placements;}
-    sfx('wrong'); render(); return;
+    sfx('wrong'); render();
+    const said=[];
+    if(SUM_LINE[v.message])said.push(SUM_LINE[v.message]);
+    if(h&&SUM_LINE[h.text])said.push(SUM_LINE[h.text]);
+    saySums(said);
+    return;
   }
   state.board=applyMove(state.board,state.pending);
   state.score+=v.score;
@@ -210,7 +232,9 @@ window.addEventListener('orientationchange',()=>setTimeout(fitBoard,50));
 
 function bind(){
   document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{
-    sfx('tap'); state.mode=b.dataset.mode; state.board=emptyBoard(); resetBagForMode(); deal();
+    sfx('tap');
+    if(b.dataset.mode==='family')saySums(['five-family-626223']);
+    state.mode=b.dataset.mode; state.board=emptyBoard(); resetBagForMode(); deal();
   });
   document.querySelectorAll('[data-help]').forEach(b=>b.onclick=()=>{
     sfx('tap'); state.help=b.dataset.help; state.message=HELP_LABELS[b.dataset.help]+' help is on.'; render();
@@ -237,3 +261,16 @@ function bind(){
 }
 
 deal();
+/* The heading is on screen from the start. Speak it on the first tap that stays
+   here, unless that tap is the Five Family button (that tap says its own name). */
+let starSumsSaid=false;
+document.addEventListener('pointerdown',ev=>{
+  if(starSumsSaid)return;
+  const t=ev.target;
+  if(!t||!t.closest)return;
+  if(t.closest('a,#speaker'))return;
+  const mode=t.closest('[data-mode]');
+  if(mode&&mode.getAttribute('data-mode')==='family')return;
+  starSumsSaid=true;
+  saySums(['star-sums-fca44c']);
+},true);

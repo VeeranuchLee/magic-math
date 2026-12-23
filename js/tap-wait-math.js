@@ -15,6 +15,16 @@
   function icon(key) { return h("span", { className:"tw-icon", "aria-hidden":"true", dangerouslySetInnerHTML:{__html:CG[key]} }); }
 
   var SCREEN_TITLE = "Number Catch";
+  var V_TITLE = "number-catch-1b4306";
+  var V_GREATER = "collect-numbers-greater-than-15-209781";
+  var V_ABOVE = "look-for-numbers-above-15-6825f6";
+  var V_MISS = "look-for-the-matching-numbers-beb537";
+  var V_PRAISE = "great-collecting-and-waiting-a670ee";
+  var V_NEXT = "next-rule-625e12";
+  var V_WRONG = { space: "let-that-star-twinkle-away-b5a2e2", mermaid: "let-that-shell-drift-away-cfeb71", unicorn: "let-that-flower-close-23bead" };
+  var V_IDLE = { space: "collect-matching-stars-let-the-others-fa-a5c926", mermaid: "collect-matching-shells-let-the-others-d-51bfda", unicorn: "pick-matching-flowers-let-the-others-clo-27e5e9" };
+  var V_TICKET = { space: "star-collection-841336", mermaid: "shell-collection-579720", unicorn: "flower-bouquet-ae0f95" };
+  var V_STREAK = { space: "star-jar-1010f4", mermaid: "shell-cove-f497dc" };
   /* Measured by colour-region detection from the nine pad/soil interiors in the
      1024x768 painted boards. These are image-space fractions, not an inferred
      grid: both paintings have perspective. */
@@ -72,6 +82,7 @@
     var levelPair = useState(0), level = levelPair[0], setLevel = levelPair[1];
     var flashPair = useState(""), flash = flashPair[0], setFlash = flashPair[1];
     var gameRef = useRef(null), flashTimer = useRef(null), propsRef = useRef(props); propsRef.current = props;
+    var spoken = useRef(null), handed = useRef("");
     var signal = useCallback(function (kind) { setFlash(kind); clearTimeout(flashTimer.current); flashTimer.current = setTimeout(function () { setFlash(""); }, kind === "waited" ? 700 : 480); }, []);
 
     useEffect(function () {
@@ -111,7 +122,7 @@
       var update = function () { setView(game.getState()); };
       var offs = [game.on("change", update), game.on("correct", function () { var p = propsRef.current; if (typeof p.setScore === "function") p.setScore(function (v) { return v + 1; }); if (typeof p.onCorrect === "function") p.onCorrect(); signal("correct"); }), game.on("wrong", function () { signal("wrong"); }), game.on("waited", function () { signal("waited"); }), game.on("missed", function () { signal("missed"); }), game.on("roundEnd", function (d) { if (typeof propsRef.current.onRoundEnd === "function") propsRef.current.onRoundEnd(d.summary); })];
       game.start(); update();
-      return function () { offs.forEach(function (off) { off(); }); clearTimeout(flashTimer.current); game.destroy(); gameRef.current = null; if (root.__tapWaitMathGame === game) delete root.__tapWaitMathGame; delete root.__tapWaitMathTest; };
+      return function () { offs.forEach(function (off) { off(); }); clearTimeout(flashTimer.current); game.destroy(); gameRef.current = null; if (root.__tapWaitMathGame === game) delete root.__tapWaitMathGame; delete root.__tapWaitMathTest; if (root.V1218) root.V1218.stop(); };
     }, []);
 
     var state = view || { phase: "loading", score: 0, streak: 0, wrong: 0, eventIndex: 0, roundLength: 12, current: null };
@@ -122,9 +133,44 @@
     var bySlot = {}; items.forEach(function (item) { bySlot[item.slot] = item; });
     var reteach = state.wrong >= 2, reveal = state.wrong >= 3;
 
+    function narrate(ids) {
+      if (!root.V1218) return;
+      var list = typeof ids === "string" ? [ids] : ids;
+      if (!list || !list.length) return;
+      try { if (root.Voice && typeof root.Voice.stop === "function") root.Voice.stop(); } catch (e) {}
+      root.V1218.sayAll(list, function () { return !!propsRef.current.muted; });
+    }
     function choose(next) { if (next < 0 || next >= PRESETS.length) return; sound("tap"); setLevel(next); var g = gameRef.current; if (g) { g.setDifficulty(next); g.start(); setView(g.getState()); } }
     function again() { sound("tap"); var g = gameRef.current; if (g) { g.start(); setView(g.getState()); } }
-    function harder() { sound("tap"); if (activeIndex < PRESETS.length - 1) choose(activeIndex + 1); }
+    function harder() {
+      sound("tap");
+      if (activeIndex >= PRESETS.length - 1) return;
+      var next = activeIndex + 1;
+      var ids = [V_NEXT];
+      var p = PRESETS[next];
+      if (p && p.id === "greater") { handed.current = "greater"; ids.push(V_GREATER); }
+      narrate(ids);
+      choose(next);
+    }
+    useEffect(function () {
+      if (!view) return;
+      var snap = { phase: state.phase, flash: flash, reteach: reteach, preset: preset.id };
+      var prev = spoken.current;
+      spoken.current = snap;
+      if (props.muted) { if (root.V1218) root.V1218.stop(); return; }
+      if (!prev) { narrate([V_TITLE, V_IDLE[theme]]); return; }
+      if (handed.current) { handed.current = ""; return; }
+      var ids = [];
+      if (state.phase === "ended" && prev.phase !== "ended") ids.push(V_TICKET[theme], V_PRAISE);
+      if (flash === "wrong" && prev.flash !== "wrong") ids.push(V_WRONG[theme]);
+      if (flash === "missed" && prev.flash !== "missed") ids.push(V_MISS);
+      if (preset.id === "greater") {
+        var line = reteach ? V_ABOVE : V_GREATER;
+        var before = prev.preset === "greater" ? (prev.reteach ? V_ABOVE : V_GREATER) : "";
+        if (line !== before) ids.push(line);
+      }
+      if (ids.length) narrate(ids);
+    }, [!!view, state.phase, state.wrong, flash, activeIndex, theme, props.muted]);
 
     var spotRects = SPOT_RECTS[theme];
     var spots = Array.from({ length: 9 }, function (_, slot) {
@@ -145,13 +191,13 @@
         h("button", { key: "back", type: "button", className: "back-btn", "aria-label": "Back to Math", onClick: function () { sound("tap"); if (props.onBack) props.onBack(); } }, icon("back")),
         h("div", { key: "score", className: "tw-score-box" }, [h("small", { key: "l" }, "SCORE"), h("b", { key: "v" }, String(state.score || 0))]),
         h("div", { key: "title", className: "tw-title" }, SCREEN_TITLE),
-        h("div", { key: "streak", className: "tw-streak-box " + theme, "aria-label": "Collection streak " + (state.streak || 0) }, [h("small", { key: "l" }, theme === "space" ? "STAR JAR" : theme === "mermaid" ? "SHELL COVE" : "BOUQUET"), h("span", { key: "meter", className: "tw-collection-meter" }, Array.from({length:5}, function (_, i) { return h("i", { key:i, className:i < Math.min(state.streak || 0,5) ? "filled" : "" }, icon(theme === "space" ? "star" : "sparkle")); }))]),
+        h("div", { key: "streak", className: "tw-streak-box " + theme, onClick: function () { if (V_STREAK[theme]) narrate(V_STREAK[theme]); }, "aria-label": "Collection streak " + (state.streak || 0) }, [h("small", { key: "l" }, theme === "space" ? "STAR JAR" : theme === "mermaid" ? "SHELL COVE" : "BOUQUET"), h("span", { key: "meter", className: "tw-collection-meter" }, Array.from({length:5}, function (_, i) { return h("i", { key:i, className:i < Math.min(state.streak || 0,5) ? "filled" : "" }, icon(theme === "space" ? "star" : "sparkle")); }))]),
         h("button", { key: "sound", type: "button", className: "sound-btn", "aria-label": props.muted ? "Turn sound on" : "Turn sound off", onClick: function () { sound("tap"); if (props.onToggleMute) props.onToggleMute(); } }, icon(props.muted ? "speakerOff" : "speaker"))
       ]),
       h("div", { key: "rule", className: "tw-rule" + (reveal ? " reteach" : "") }, [h("span", { key: "word", className: "tw-rule-word" }, preset.label), h("strong", { key: "glyph", className: "tw-glyph" }, preset.glyph), h("span", { key: "line", className: "tw-rule-line" }, reteach ? preset.hint : preset.ruleText)]),
       h("div", { key: "stage", className: "tw-stage " + flash, "aria-label": theme === "space" ? "Nine-spot star collecting board" : theme === "mermaid" ? "Nine-shell underwater collecting board" : "Nine-bed flower collecting board" }, spots),
       h("div", { key: "footer", className: "tw-footer" }, [
-        h("div", { key: "rules", className: "tw-ribbon", "aria-label": "Choose a collecting rule" }, PRESETS.map(function (p, i) { return h("button", { key: p.id, type: "button", className: "tw-chip" + (i === activeIndex ? " on" : ""), "aria-pressed": i === activeIndex, onClick: function () { choose(i); } }, p.label); })),
+        h("div", { key: "rules", className: "tw-ribbon", "aria-label": "Choose a collecting rule" }, PRESETS.map(function (p, i) { return h("button", { key: p.id, type: "button", className: "tw-chip" + (i === activeIndex ? " on" : ""), "aria-pressed": i === activeIndex, onClick: function () { if (PRESETS[i].id === "greater" && i !== activeIndex) { handed.current = "greater"; narrate(V_GREATER); } choose(i); } }, p.label); })),
         h("div", { key: "message", className: "tw-message", "aria-live": "polite" }, flash === "wrong" ? (theme === "space" ? "Let that star twinkle away." : theme === "mermaid" ? "Let that shell drift away." : "Let that flower close.") : flash === "waited" ? h("span", {}, ["Good waiting! ", icon("star")]) : flash === "missed" ? "Look for the matching numbers." : (theme === "space" ? "Collect matching stars. Let the others fade." : theme === "mermaid" ? "Collect matching shells. Let the others drift." : "Pick matching flowers. Let the others close.")),
         h("span", { key: "progress", className: "tw-progress" }, Math.min((state.eventIndex || 0) + 1, state.roundLength || 12) + " / " + (state.roundLength || 12))
       ])
