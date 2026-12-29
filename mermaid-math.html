@@ -142,16 +142,21 @@
     .mvt-btn{-webkit-appearance:none;appearance:none;border:0;border-radius:12px;width:52px;height:40px;display:flex;align-items:center;justify-content:center;background:transparent;color:#fff;cursor:pointer}
     .mvt-btn svg{width:26px;height:26px;fill:currentColor}
     .mvt-btn.on{background:#fff;color:var(--menu-ink,#3b2a9e)}
-    .menu-all{flex:1 1 auto;min-height:0;width:100%;max-width:1000px;overflow-y:auto;-webkit-overflow-scrolling:touch;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;padding:4px 4px 16px;box-sizing:border-box;align-content:start}
-    .menu-all-card{-webkit-appearance:none;appearance:none;font:inherit;color:#fff;position:relative;border:3px solid rgba(255,255,255,.6);border-radius:22px;padding:10px 8px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;background:linear-gradient(160deg,var(--d1),var(--d2));box-shadow:0 5px 0 rgba(0,0,0,.18);cursor:pointer}
-    .menu-all-card:active{transform:translateY(4px) scale(.98)}
+    /* ALL CARDS (owner, 2026-12-29: "it's hard to find things. How about we just lay all
+       cards for selection?"). The only first screen: 24 cards, all in view, no scrolling on an iPad. */
+    .menu-all{flex:1 1 auto;min-height:0;width:100%;max-width:1180px;overflow-y:auto;-webkit-overflow-scrolling:touch;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(128px,1fr);gap:9px;padding:8px 4px 6px;box-sizing:border-box}
+    @media (orientation:portrait){.menu-all{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    @media (max-width:640px){.menu-all{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .menu-all-card{-webkit-appearance:none;appearance:none;font:inherit;color:#fff;position:relative;border:3px solid rgba(255,255,255,.6);border-radius:20px;padding:6px 4px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;background:linear-gradient(160deg,var(--d1),var(--d2));box-shadow:0 4px 0 rgba(0,0,0,.18);cursor:pointer;-webkit-tap-highlight-color:transparent}
+    .menu-all-card:active{transform:translateY(3px) scale(.98)}
     .menu-all-card.dimmed{opacity:.45}
     .menu-all-card.launching{animation:mdLaunch 1s ease-in forwards}
+    .mac-row{display:flex;align-items:center;justify-content:center;gap:4px}
     .mac-pic{position:relative;display:flex}
-    .mac-pic .card-sticker{top:-12px;right:-16px;width:40px}
-    .mac-name{font-size:1rem;font-weight:900;line-height:1.15;text-align:center;text-shadow:0 2px 0 rgba(0,0,0,.22)}
-    .mac-more{display:flex;gap:4px;justify-content:center}
-    .mac-mini .gp{zoom:.4}
+    .mac-pic .card-sticker{top:-9px;right:-14px;width:34px}
+    .mac-name{font-size:1rem;font-weight:900;line-height:1.1;text-align:center;text-shadow:0 2px 0 rgba(0,0,0,.22)}
+    .mac-more{display:flex;flex-direction:column;gap:3px}
+    .mac-mini .gp{zoom:.36}
     .md-again{padding:0;overflow:hidden}
     .md-again-main{-webkit-appearance:none;appearance:none;font:inherit;color:inherit;background:none;border:0;flex:1 1 auto;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;padding:8px 10px 6px;cursor:pointer}
     .md-recent{padding:0 0 8px}
@@ -26273,88 +26278,10 @@ function MenuSetTabs() {
     className: "menu-set-label"
   }, m[1]))));
 }
-/* CARD VIEW (owner, 2026-11-24: "and also have card view"). Every card on one page, each
-   with its picture and name, coloured by its group, and the merged cards show their other
-   games as small pictures. The choice is remembered per world. */
-function useMenuView() {
-  const k = MENU_THEME.lastKey + '_view';
-  /* The scene is the first view (step 2); a remembered Groups or All games still wins. */
-  const [v, setV] = useState(() => {
-    try {
-      const s = localStorage.getItem(k);
-      return s === 'cards' || s === 'doors' ? s : 'scene';
-    } catch (e) {
-      return 'scene';
-    }
-  });
-  const set = useCallback(n => {
-    setV(n);
-    try {
-      localStorage.setItem(k, n);
-    } catch (e) {}
-  }, [k]);
-  return [v, set];
-}
-function MenuViewToggle({
-  view,
-  setView
-}) {
-  const b = (v, label, shapes) => /*#__PURE__*/React.createElement("button", {
-    className: `mvt-btn${view === v ? ' on' : ''}`,
-    "aria-pressed": view === v,
-    "aria-label": label,
-    onClick: () => {
-      Sound.tap();
-      setView(v);
-    }
-  }, /*#__PURE__*/React.createElement("svg", {
-    viewBox: "0 0 24 24",
-    "aria-hidden": "true",
-    focusable: "false"
-  }, shapes));
-  return /*#__PURE__*/React.createElement("div", {
-    className: "menu-view-toggle",
-    role: "group",
-    "aria-label": "How to show the games"
-  }, b('scene', 'Places', /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("path", {
-    d: "M2 20l6-9 4 5 3-4 7 8z"
-  }), /*#__PURE__*/React.createElement("circle", {
-    cx: "17",
-    cy: "6",
-    r: "2.6"
-  }))), b('doors', 'Groups', /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("rect", {
-    x: "3",
-    y: "3",
-    width: "8",
-    height: "8",
-    rx: "2"
-  }), /*#__PURE__*/React.createElement("rect", {
-    x: "13",
-    y: "3",
-    width: "8",
-    height: "8",
-    rx: "2"
-  }), /*#__PURE__*/React.createElement("rect", {
-    x: "3",
-    y: "13",
-    width: "8",
-    height: "8",
-    rx: "2"
-  }), /*#__PURE__*/React.createElement("rect", {
-    x: "13",
-    y: "13",
-    width: "8",
-    height: "8",
-    rx: "2"
-  }))), b('cards', 'All games', /*#__PURE__*/React.createElement(React.Fragment, null, [0, 1, 2].map(r => [0, 1, 2].map(c => /*#__PURE__*/React.createElement("rect", {
-    key: r * 3 + c,
-    x: 3 + c * 6.6,
-    y: 3 + r * 6.6,
-    width: "4.8",
-    height: "4.8",
-    rx: "1.2"
-  }))))));
-}
+/* ALL CARDS (owner, 2026-12-29). Every card on one screen, coloured by its group; a merged
+   card shows its other games as small pictures. This replaces the scene (Places) and the
+   doors (Groups): two levels made a game hard to find. MenuScene and MenuDoors below are no
+   longer reached, and a remembered view in localStorage is simply not read any more. */
 function MenuAllCards({
   onPlay,
   launching
@@ -26374,21 +26301,23 @@ function MenuAllCards({
     },
     "aria-label": g[1]
   }, /*#__PURE__*/React.createElement("div", {
+    className: "mac-row"
+  }, /*#__PURE__*/React.createElement("div", {
     className: "mac-pic"
   }, /*#__PURE__*/React.createElement(GamePreview, {
     id: g[0]
   }), /*#__PURE__*/React.createElement(CardSticker, {
     id: g[0]
-  })), /*#__PURE__*/React.createElement("div", {
-    className: "mac-name"
-  }, g[1]), MENU_SETS[g[0]] && /*#__PURE__*/React.createElement("div", {
+  })), MENU_SETS[g[0]] && /*#__PURE__*/React.createElement("div", {
     className: "mac-more"
   }, MENU_SETS[g[0]].filter(m => m[0] !== g[0]).map(m => /*#__PURE__*/React.createElement("span", {
     key: m[0],
     className: "mac-mini"
   }, /*#__PURE__*/React.createElement(GamePreview, {
     id: m[0]
-  }))))))));
+  }))))), /*#__PURE__*/React.createElement("div", {
+    className: "mac-name"
+  }, g[1])))));
 }
 function menuShelf(key) {
   return MENU_THEME.shelves.find(s => s.key === key) || null;
@@ -26652,7 +26581,6 @@ function Home({
   shelf = null,
   setShelf = () => {}
 }) {
-  const [view, setView] = useMenuView();
   const [music, setMusic] = useState(() => Music.enabled());
   /* "Unicorn Math!", not "Magic Math!", since 2026-09-09. This screen called itself
      by the app's name while its browser title, and every card that reaches it, called
@@ -26718,22 +26646,7 @@ function Home({
     className: "menu-status"
   }, bouquets > 0 && /*#__PURE__*/React.createElement("div", {
     className: "home-sub"
-  }, /*#__PURE__*/React.createElement(BouquetIcon, null), " Treasure chests: ", bouquets))), !open && /*#__PURE__*/React.createElement(MenuViewToggle, {
-    view: view,
-    setView: setView
-  }), !open && view === 'scene' && /*#__PURE__*/React.createElement(MenuScene, {
-    onOpen: setShelf,
-    onPlay: id => {
-      Sound.tap();
-      onSelect(id);
-    }
-  }), !open && view === 'doors' && /*#__PURE__*/React.createElement(MenuDoors, {
-    onOpen: setShelf,
-    onPlay: id => {
-      Sound.tap();
-      onSelect(id);
-    }
-  }), !open && view === 'cards' && /*#__PURE__*/React.createElement(MenuAllCards, {
+  }, /*#__PURE__*/React.createElement(BouquetIcon, null), " Treasure chests: ", bouquets))), !open && /*#__PURE__*/React.createElement(MenuAllCards, {
     onPlay: id => {
       Sound.tap();
       onSelect(id);
@@ -27220,7 +27133,7 @@ function App() {
     if (flowers === GARDEN_STEPS) addBouquet();
     setFlowers(0);
     setGardenFull(false);
-    setShelf(MENU_SHELF_OF[mode] || null);
+    setShelf(null);
     setMode(null);
   }, [flowers, addBouquet, mode]);
   const shared = {
