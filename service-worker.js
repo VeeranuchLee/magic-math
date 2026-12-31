@@ -329,7 +329,9 @@ importScripts("./cache-list.js"); // defines self.__WARM_IMAGES
 // v73 2026-12-22: owner "put on live" for menu step 2, a scene of places per world (30 Nov);
 //   also carries the 2026-12-18 narration wiring. Story Quiz files ship but no menu links them.
 //   Armed only: publishing needs the owner's exact-SHA approval.
-const CACHE_NAME = "magic-math-v74";
+// v75 2026-12-30: Story Quiz joins the menu in all three worlds and fills an iPad screen; the My Math
+//      Helper card opens again (the one-screen menu of 29 Dec sent it nowhere).
+const CACHE_NAME = "magic-math-v75";
 
 const SHELL = [
   "./",

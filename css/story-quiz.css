@@ -641,3 +641,61 @@ button {
   0%, 100% { opacity: 0.35; transform: scale(0.8); }
   50% { opacity: 1; transform: scale(1.15); }
 }
+
+/* ---- Owner, 30 Dec 2026: "Check ... magic math quiz for me before put on live". On an iPad the
+   quiz sat in the top half of the screen in small type, its text touched the card's edge, and
+   the start and end cards hung off to the left. From 700px wide it now fills the screen. ---- */
+.stage.solo { justify-items: center; align-content: center; }
+.stage.solo > .card { margin: auto; padding: 24px; width: min(760px, 100%); }
+.top { padding-inline: 14px; }
+@media (min-width: 700px) and (min-height: 600px) {
+  .top { gap: 14px; padding-top: 10px; }
+  .pip { width: 18px; height: 18px; }
+  .stage { padding: 10px 16px 16px; gap: 16px; }
+  .stage > .card { align-self: stretch; padding: 22px 24px; border-radius: 28px; gap: 0; }
+  .stage.solo > .card { align-self: auto; flex: 0 1 auto; }
+  .question { font-size: clamp(28px, 3.3vw, 36px); line-height: 1.28; }
+  .again, .hint p { font-size: 22px; }
+  .feedback p { font-size: 24px; padding-right: 64px; }
+  .float { font-size: 36px; }
+  .choices { gap: 14px; margin-top: 18px; }
+  .choice { height: auto; min-height: 150px; flex: 1 1 0; }
+  .choice .num { font-size: 60px; }
+  .ten { grid-template-columns: repeat(5, 15px); grid-template-rows: repeat(2, 15px); }
+  .piplet { width: 15px; height: 15px; }
+  .readout { height: auto; min-height: 56px; flex: 0 1 76px; font-size: 52px; margin-top: 14px; background: #eaf0f8; }
+  .pad { overflow: hidden; padding-bottom: 5px; flex: 1 1 auto; min-height: 0; grid-auto-rows: minmax(0, 1fr); gap: 12px; margin-top: 14px; }
+  .key, .key.check { height: auto; min-height: 0; font-size: 38px; background-clip: padding-box; }
+  .key.check { font-size: 26px; }
+  .btn.next { margin-top: 14px; font-size: 28px; }
+  .stage.with-hint .question { font-size: clamp(26px, 2.9vw, 30px); }
+  /* Once it is answered the keys have done their job; their room goes to the explanation. */
+  .card:has(> .btn.next) .pad { display: none; }
+  .card:has(> .pad):has(> .btn.next) .feedback { margin-top: 22px; }
+  .card:has(> .pad):has(> .btn.next) .feedback p { font-size: 28px; }
+  .intro-card .collage { gap: 14px; }
+  .intro-card .collage img { width: 31%; max-width: none; }
+  .intro-card .question { font-size: 34px; margin-top: 8px; }
+  .intro-card .btn { margin-top: 18px; min-height: 76px; font-size: 32px; }
+  .finish-card h2 { font-size: 38px; }
+  .star svg { width: 48px; height: 48px; }
+  .big-score { font-size: 88px; }
+  .actions { gap: 16px; margin-top: 18px; }
+}
+@media (min-width: 700px) and (min-height: 600px) and (orientation: landscape) {
+  .stage { grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); }
+  .scene, .stage.with-hint .scene { aspect-ratio: auto; height: auto; flex: 1 1 auto; max-height: none; }
+  .hint { padding: 12px 14px; }
+  /* Three or four answers: two by two, big enough for a small finger. */
+  .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); flex: 1 1 auto; min-height: 0; grid-auto-rows: minmax(0, 1fr); padding-bottom: 8px; }
+  .choice { min-width: 0; min-height: 0; }
+  /* Three answers stack, all the same size: one wide answer would look like the right one. */
+  .choices:has(> .choice:nth-child(3):last-child) { grid-template-columns: minmax(0, 1fr); }
+  .choices:has(> .choice:nth-child(3):last-child) .choice { flex-direction: row; gap: 28px; }
+}
+@media (min-width: 700px) and (min-height: 600px) and (orientation: portrait) {
+  .scene { width: min(100%, calc(38dvh * 3 / 2)); max-height: 38dvh; }
+  .stage.with-hint .scene { width: min(100%, calc(24dvh * 3 / 2)); max-height: 24dvh; }
+  .stage > .card { flex: 1 1 auto; }
+  .choices { flex: 0 1 260px; }
+}

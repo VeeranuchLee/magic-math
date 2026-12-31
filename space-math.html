@@ -134,8 +134,8 @@
     .mvt-btn.on{background:#fff;color:var(--menu-ink,#3b2a9e)}
     /* ALL CARDS (owner, 2026-12-29: "it's hard to find things. How about we just lay all
        cards for selection?"). The only first screen: 24 cards, all in view, no scrolling on an iPad. */
-    .menu-all{flex:1 1 auto;min-height:0;width:100%;max-width:1180px;overflow-y:auto;-webkit-overflow-scrolling:touch;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(128px,1fr);gap:9px;padding:8px 4px 6px;box-sizing:border-box}
-    @media (orientation:portrait){.menu-all{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    .menu-all{flex:1 1 auto;min-height:0;width:100%;max-width:1180px;overflow-y:auto;-webkit-overflow-scrolling:touch;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:minmax(128px,1fr);gap:9px;padding:8px 4px 6px;box-sizing:border-box}
+    @media (orientation:portrait){.menu-all{grid-template-columns:repeat(5,minmax(0,1fr))}}
     @media (max-width:640px){.menu-all{grid-template-columns:repeat(2,minmax(0,1fr))}}
     .menu-all-card{-webkit-appearance:none;appearance:none;font:inherit;color:#fff;position:relative;border:3px solid rgba(255,255,255,.6);border-radius:20px;padding:6px 4px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;background:linear-gradient(160deg,var(--d1),var(--d2));box-shadow:0 4px 0 rgba(0,0,0,.18);cursor:pointer;-webkit-tap-highlight-color:transparent}
     .menu-all-card:active{transform:translateY(3px) scale(.98)}
@@ -147,6 +147,19 @@
     .mac-name{font-size:1rem;font-weight:900;line-height:1.1;text-align:center;text-shadow:0 2px 0 rgba(0,0,0,.22)}
     .mac-more{display:flex;flex-direction:column;gap:3px}
     .mac-mini .gp{zoom:.36}
+    /* 25 cards since 2026-12-30: 24 small ones and Story Quiz, wide enough to end the last row. */
+    .menu-all-card .mac-row{zoom:.88}
+    .gp-story{overflow:hidden;padding:0!important}
+    .gp-story img{width:100%;height:100%;object-fit:cover;flex:1 1 0;min-width:0;display:block}
+    .gp-story img+img{display:none}
+    @media (orientation:landscape) and (min-width:641px){
+      .mac-wide{grid-column:span 4}
+      .mac-wide .gp-story{width:440px;flex-direction:row;gap:6px;background:none;border-color:transparent;box-shadow:none}
+      .mac-wide .gp-story img+img{display:block}
+      .mac-wide .gp-story img{border-radius:12px}
+      .mac-wide .mac-name{font-size:1.25rem}
+    }
+    @media (max-width:640px){.menu-all-card .mac-row{zoom:1}}
     .md-again{padding:0;overflow:hidden}
     .md-again-main{-webkit-appearance:none;appearance:none;font:inherit;color:inherit;background:none;border:0;flex:1 1 auto;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;padding:8px 10px 6px;cursor:pointer}
     .md-recent{padding:0 0 8px}
@@ -9292,6 +9305,15 @@ function GamePreview({
       objectFit: 'contain'
     }
   }));
+  if (id === 'wq1') return /*#__PURE__*/React.createElement("div", {
+    className: "gp gp-story",
+    "aria-hidden": "true"
+  }, ['shop', 'playground', 'bakery'].map(n => /*#__PURE__*/React.createElement("img", {
+    key: n,
+    src: `assets-runtime/story-quiz/${n}.webp`,
+    alt: "",
+    draggable: "false"
+  })));
   const box = /*#__PURE__*/React.createElement("span", {
     className: "gp-box"
   });
@@ -26588,6 +26610,7 @@ function OrderNumbersGame({
    cards are written in Home; check-math-parity.js holds the two lists together. The
    sample game on each door is the picture that best says what the shelf is for. */
 const MENU_THEME = {
+  world: 'space',
   lastKey: 'sm_last_game',
   startGame: 'b1',
   vars: {
@@ -26686,7 +26709,7 @@ const MENU_THEME = {
     badge: 'assets-runtime/space/icons/uranus.webp',
     tint: ['#a46cf5', '#4b1fa0'],
     sample: 'c1',
-    games: [['c1', 'Add & Take Away'], ['c5', 'Multiply'], ['aa1', 'Ask & Answer'], ['p1', 'Number Crossword'], ['mh1', 'My Math Helper']]
+    games: [['c1', 'Add & Take Away'], ['c5', 'Multiply'], ['aa1', 'Ask & Answer'], ['p1', 'Number Crossword'], ['mh1', 'My Math Helper'], ['wq1', 'Story Quiz']]
   }]
 };
 
@@ -26769,6 +26792,13 @@ function MenuSetTabs() {
    card shows its other games as small pictures. This replaces the scene (Places) and the
    doors (Groups): two levels made a game hard to find. MenuScene and MenuDoors below are no
    longer reached, and a remembered view in localStorage is simply not read any more. */
+/* Two cards are pages of their own, not games in this file. From 29 to 30 December the
+   all-cards menu handed My Math Helper to the game router, which has no such game, so the
+   card did nothing (found 2026-12-30). */
+const MENU_PAGES = {
+  mh1: 'math-helper.html',
+  wq1: 'story-quiz.html'
+};
 function MenuAllCards({
   onPlay,
   launching
@@ -26777,13 +26807,19 @@ function MenuAllCards({
     className: "menu-all"
   }, MENU_THEME.shelves.map(s => s.games.map(g => /*#__PURE__*/React.createElement("button", {
     key: g[0],
-    className: `menu-all-card${launching === g[0] ? ' launching' : launching ? ' dimmed' : ''}`,
+    className: `menu-all-card${g[0] === 'wq1' ? ' mac-wide' : ''}${launching === g[0] ? ' launching' : launching ? ' dimmed' : ''}`,
     style: {
       '--d1': s.tint[0],
       '--d2': s.tint[1]
     },
     onClick: () => {
       if (launching) return;
+      const page = MENU_PAGES[g[0]];
+      if (page) {
+        Sound.tap();
+        window.location.href = `${page}?world=${MENU_THEME.world}`;
+        return;
+      }
       onPlay(g[0]);
     },
     "aria-label": g[1]
@@ -27487,7 +27523,18 @@ function Home({
     id: "mh1"
   }), /*#__PURE__*/React.createElement("div", {
     className: "mode-card-label"
-  }, "My Math Helper"))))), /*#__PURE__*/React.createElement("div", {
+  }, "My Math Helper")), /*#__PURE__*/React.createElement("button", {
+    className: "mode-card mc-purple",
+    "data-menu-id": "wq1",
+    onClick: () => {
+      window.location.href = 'story-quiz.html?world=space';
+    },
+    "aria-label": "Story Quiz. Solve little stories"
+  }, /*#__PURE__*/React.createElement(GamePreview, {
+    id: "wq1"
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "mode-card-label"
+  }, "Story Quiz"))))), /*#__PURE__*/React.createElement("div", {
     className: "ai-note"
   }, "The voices we made for this game are AI-generated \u2014 none is a recording of a real person. Some lines use your device\u2019s own built-in speech instead."));
 }
